@@ -20,12 +20,14 @@ cd dyadelta
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.15.0+cpu"
-python -m pip install .
+python -m pip install -c constraints/security.txt --upgrade pip setuptools wheel filelock
+python -m pip install -c constraints/security.txt --index-url https://download.pytorch.org/whl/cpu "torch==2.15.0+cpu"
+python -m pip install -c constraints/security.txt .
 dyadelta hybrid-demo
 ```
 
 On macOS, install `torch==2.15.0` from PyPI instead of the CPU wheel index.
+macOS is not part of the CI matrix. Security constraints are not a full lockfile.
 No environment variables are required. The package is a library, not a server.
 The installed CLI prints deterministic JSON and exits nonzero on failure.
 
@@ -91,18 +93,22 @@ Do not pass hostile input or user-controlled configuration to this prototype.
 ## Develop
 
 ```bash
-python -m pip install -e ".[dev]" build twine
+python -m pip install -c constraints/security.txt -e ".[dev,hf]" build twine pip-audit
 ruff check src tests benchmarks scripts
 python -m pytest -q
 dyadelta demo
 dyadelta hybrid-demo
 python -m build
 python -m twine check dist/*
+python scripts/check_distribution.py
+python -m pip check
+python scripts/dependency_audit.py
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [NOTICE](NOTICE).
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE). Third-party dependencies retain
+Apache License 2.0. See [LICENSE](LICENSE). Release requires confirmation of
+rights for the transferred code. Third-party dependencies retain
 their licenses. No package is published to PyPI by this repository.

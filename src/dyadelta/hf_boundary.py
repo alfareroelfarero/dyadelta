@@ -3,11 +3,10 @@ from __future__ import annotations
 from contextlib import AbstractContextManager
 from dataclasses import dataclass
 from types import TracebackType
-from typing import Any
+from typing import Any, Self
 
 import torch
 from torch import Tensor, nn
-from typing_extensions import Self
 
 from .controller import LearnedControllerMemoryAdapter
 from .direct_associative import DirectAssociativeState

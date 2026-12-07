@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, cite this repository and its exact revision."
+title: Dyadelta
+type: software
+authors:
+  - name: Dyadelta contributors
+version: 0.1.0rc1
+license: Apache-2.0
+repository-code: https://github.com/alfareroelfarero/dyadelta

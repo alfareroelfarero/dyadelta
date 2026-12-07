@@ -7,6 +7,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PIP_CONSTRAINT: ${{ github.workspace }}/constraints/security.txt
+  PIP_BUILD_CONSTRAINT: ${{ github.workspace }}/constraints/security.txt
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
 jobs:
   test:
     runs-on: ${{ matrix.os }}
@@ -25,8 +32,11 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade pip setuptools wheel filelock
       - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.15.0+cpu"
-      - run: python -m pip install -e ".[dev]"
+      - run: python -m pip install -e ".[dev,hf]" pip-audit
+      - run: python -m pip check
+      - run: python scripts/dependency_audit.py
       - run: ruff check src tests benchmarks scripts
       - run: python -m pytest -q
       - run: dyadelta demo
@@ -42,16 +52,20 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
+      - run: python -m pip install --upgrade pip setuptools wheel filelock
       - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.15.0+cpu"
-      - run: python -m pip install build twine
-      - run: python -m build
+      - run: python -m pip install build twine pip-audit
+      - run: python -m build --no-isolation
       - run: python -m twine check dist/*
+      - run: python scripts/check_distribution.py
       - run: |
           python -m pip install dist/*.whl
+          python -m pip check
+          python scripts/dependency_audit.py
           cd "$RUNNER_TEMP"
           python -I -m dyadelta hybrid-demo
           python -I -m dyadelta demo
-  security:
+  secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -69,7 +83,3 @@ jobs:
           go install github.com/zricethezav/gitleaks/v8@83d9cd684c87d95d656c1458ef04895a7f1cbd8e
           "$(go env GOPATH)/bin/gitleaks" git --redact=100 --log-opts="--all" .
           "$(go env GOPATH)/bin/gitleaks" dir --redact=100 .
-      - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.15.0+cpu"
-      - run: python -m pip install -e ".[dev,hf]" pip-audit
-      - run: python -m pip check
-      - run: python scripts/dependency_audit.py
