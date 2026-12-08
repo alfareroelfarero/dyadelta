@@ -3,7 +3,15 @@ __pycache__/
 *.py[cod]
 *.raw
 *.hdf5
+*.h5
 *.part
 *.log
+*.zip
+*.pem
+*.key
 /target/
 /.env
+.env.*
+!.env.example
+.venv/
+.ipynb_checkpoints/

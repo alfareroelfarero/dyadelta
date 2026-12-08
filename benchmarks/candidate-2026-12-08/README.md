@@ -66,3 +66,9 @@ cargo +1.100.1 build --release --locked
 ```
 
 Use the fork's data commands and compare source/formatted hashes against provenance. Preserve all per-run JSON, raw, logs, config, and model metadata. For untested HotpotQA and MS MARCO use the same normalized config with only dataset and bit setting changed. Do not mix independent timings as though interleaved. The above manual sequence was derived from the recorded run commands, not re-executed in this audit.
+
+## Native preflight evidence
+
+The supplied preflight archive `dyadelta-preflight-1796723136460648593.zip` (SHA-256 `3a7c7ca138bac031ee49c4bd51bc27c0ec272349715048117e628bfbea04fc74`) was CRC-checked. Its `build-status.json`, `logs/git-checkout.log`, `logs/full-tests.log`, `logs/build.log`, and `synthetic-status.json` report the exact candidate fork commit `85f61364a831bece471d109212aa1114ac298007`, Rust 1.100.1, 287 passed tests (233 + 54), one ignored, zero failed, successful release build and ten successful synthetic dataset smokes. The recorded binary SHA-256 `5b38661458d4106811df5181427600b1b37d2cab5b8bc81ea26b028bde0d12fd` matches the binary hash reported in the candidate run provenance. The binary and datasets were not supplied for independent rehashing; this is supplied execution evidence, not a fresh local or independent replication.
+
+See [preflight-evidence.txt](preflight-evidence.txt) for the recorded test/build summary (derived from the supplied archive, not a full log).

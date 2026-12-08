@@ -2,13 +2,13 @@
 
 ## Domain
 
-The evaluated input is a finite unit vector x in R^d with d >= 8 divisible by 8. The implementation accepts b in {2,4}, sweeps in {0,1,2}. Unit mode checks each input norm within 1e-4 of one and normalizes internally. Non-unit mode records the input norm as FP32; it is implemented but not evaluated by the three reported datasets. The exact source is the normative implementation.
+The normalized benchmark input is a finite unit vector x in R^d with d >= 8 divisible by 8. The implementation accepts b in {2,4}, sweeps in {0,1,2}. Unit mode checks each input norm within 1e-4 of one and normalizes internally. Non-unit mode records the input norm as FP32; it was evaluated on Llama in the candidate-only experiment; the historical three-dataset experiment used unit mode exclusively. The exact source is the normative implementation.
 
 ## Learned model
 
 Four initial anchors are selected from distinct fit rows using SplitMix64 (seed + 222). Apply 24 spherical k-means iterations: assign by maximal dot product and normalize the sum of each nonempty group. Empty groups retain their anchor. Anchors are serialized as FP32 and renormalized when used.
 
-For an anchor c, choose H = I - 2vv^T/(v^Tv) with v = c - e_1 (identity when v^Tv <= 1e-28). In exact arithmetic H is symmetric orthogonal and Hc=e_1. Let a = <x,c>, y = tail(Hx), r = ||y||, and u = y/r for r > 0 (zero otherwise). Quantize sqrt(d-1) u coordinatewise to the nearest fixed symmetric level in the source arrays L2/L4; the resulting vector of levels is w. These levels are fixed constants, not learned per dataset. Write z = w/||w||. All levels are nonzero.
+For an anchor c, choose H = I - 2vv^T/(v^Tv) with v = c - e_1 (identity when v^Tv <= 1e-28). In exact arithmetic H is symmetric orthogonal and Hc=e_1 when the non-identity branch is used (or c=e_1 exactly); the near-pole identity fallback is an implementation approximation. Let a = <x,c>, y = tail(Hx), r = ||y||, and u = y/r for r > 0 (zero otherwise). Quantize sqrt(d-1) u coordinatewise to the nearest fixed symmetric level in the source arrays L2/L4; the resulting vector of levels is w. These levels are fixed constants, not learned per dataset. Write z = w/||w||. All levels are nonzero.
 
 Optional coordinate sweeps greedily improve <u,w>/||w|| by trying all levels at each coordinate, accepting only improvements greater than 1e-13 in the computed objective. This establishes local monotonicity of that objective in the implemented arithmetic, not global optimality or monotonic Recall.
 
@@ -16,7 +16,7 @@ Let beta = r <u,z>. For each group fit a grid of 256 angles: 16 evenly spaced ov
 
 ## Reconstruction and score
 
-Reconstruction is x_hat = n [cos(t)c + sin(t) H(0,z)], where n=1 in unit mode and the stored norm otherwise. In exact arithmetic the two terms are orthogonal unit directions before scaling, so ||x_hat||=n. For unit x, minimizing squared reconstruction distance is equivalent to maximizing <x,x_hat>, since ||x-x_hat||² = 2-2<x,x_hat>. The angle and refinement steps optimize their respective conditional objectives; they do not prove global rate-distortion optimality.
+Reconstruction is x_hat = n [cos(t)c + sin(t) H(0,z)], where n=1 in unit mode and the stored norm otherwise. In exact arithmetic the two terms are orthogonal unit directions before scaling, so ||x_hat||=n for the exact reflector construction; floating-point roundoff and the near-pole fallback can perturb this identity. For unit x, minimizing squared reconstruction distance is equivalent to maximizing <x,x_hat>, since ||x-x_hat||² = 2-2<x,x_hat>. The angle and refinement steps optimize their respective conditional objectives; they do not prove global rate-distortion optimality.
 
 For a query q, prepare <q,c> and tail(Hq) per anchor. By orthogonality and symmetry of H,
 

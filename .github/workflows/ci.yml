@@ -3,19 +3,45 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  verify:
+  evidence:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - run: python3 scripts/verify_results.py
+      - run: python3 scripts/verify_candidate_results.py
       - run: python3 -m compileall -q scripts
       - run: python3 -m unittest discover -s tests -p 'test_*.py'
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libhdf5-dev cmake clang
-      - run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1
+      - run: rustup toolchain install 1.100.1 --profile minimal
+      - name: Fetch and verify exact measured adapter
+        run: |
+          git clone --no-checkout https://github.com/alfareroelfarero/vq-bench.git .work/candidate-vqb
+          git -C .work/candidate-vqb checkout --detach 85f61364a831bece471d109212aa1114ac298007
+          cmp benchmarks/candidate-2026-12-08/integration/dyadelta.rs .work/candidate-vqb/src/quantizers/dyadelta.rs
+      - run: cargo +1.100.1 test --release --locked
+        working-directory: .work/candidate-vqb
+      - run: cargo +1.100.1 build --release --locked
+        working-directory: .work/candidate-vqb
+      - run: .work/candidate-vqb/target/release/vqb show quantizers
+  historical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libhdf5-dev cmake clang
+      - run: rustup toolchain install 1.100.1 --profile minimal
       - run: python3 scripts/prepare_vqb.py
-      - run: cargo test --release --locked riq_tangent
+      - run: cargo +1.100.1 test --release --locked riq_tangent
         working-directory: .work/vq-bench
-      - run: cargo build --release --locked
-        working-directory: .work/vq-bench
-      - run: .work/vq-bench/target/release/vqb show quantizers

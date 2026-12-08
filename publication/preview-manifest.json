@@ -1,0 +1,509 @@
+{
+  "format": 1,
+  "scope": "research-preview",
+  "version": "0.1.0-rc.3",
+  "reviewed_tree": "cf93ecd3144fd1a5fc5bd9c65317440d39369040",
+  "file_count": 97,
+  "files": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "sha": "90f72ac783feb3181adab49267ea2b7af8ec021c",
+      "size": 354
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "sha": "eb83fe4013497bd53883290cec3f066357968eda",
+      "size": 267
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha": "415d466eabde729dbaeb1176ad12e28223b62ef8",
+      "size": 2064
+    },
+    {
+      "path": ".github/workflows/standalone.yml",
+      "sha": "9c0877b33b5e562533c904cdbfdd2dbcd5b6423f",
+      "size": 646
+    },
+    {
+      "path": ".gitignore",
+      "sha": "8d85ec9590d4a4f8534d143b4272fd91edfd43c6",
+      "size": 142
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha": "d951de40719439f165a3ddc96fffd026559b9263",
+      "size": 1964
+    },
+    {
+      "path": "CITATION.cff",
+      "sha": "423349c08faeaba4cf911b41d6ade734d280f55d",
+      "size": 322
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "sha": "d67e4be121bd36315541eb1be9e9b5ecf002606b",
+      "size": 273
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha": "3ff2158a73e0256f954f485dec4e688c94bff0fd",
+      "size": 522
+    },
+    {
+      "path": "Cargo.lock",
+      "sha": "b1afcbab59e81a38a295e215773dcfdc0a490fe0",
+      "size": 157
+    },
+    {
+      "path": "Cargo.toml",
+      "sha": "563c4949fe895743699f5b6d9383b1a2d7838dc5",
+      "size": 329
+    },
+    {
+      "path": "LICENSE",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "size": 11357
+    },
+    {
+      "path": "LICENSES/Dyadelta-Apache-2.0.txt",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "size": 11357
+    },
+    {
+      "path": "LICENSES/Dyadelta-NOTICE.txt",
+      "sha": "956533fa013f8dcf3873e6a4ffa59a4624306eca",
+      "size": 277
+    },
+    {
+      "path": "LICENSES/VQ-Bench-MIT.txt",
+      "sha": "8ced5e62e073940959100656036619bcd2e5d93f",
+      "size": 1065
+    },
+    {
+      "path": "NOTICE",
+      "sha": "956533fa013f8dcf3873e6a4ffa59a4624306eca",
+      "size": 277
+    },
+    {
+      "path": "README.md",
+      "sha": "e8d9944e39bc52bf68917cda1529ccc2dd3ba4c6",
+      "size": 14090
+    },
+    {
+      "path": "SECURITY.md",
+      "sha": "b733d67c811389be54ffa0bf4c36e1f74f51d1a5",
+      "size": 804
+    },
+    {
+      "path": "benchmarks/SHA256SUMS",
+      "sha": "254d14e2cbfbc034c706e8ff46594739b53515ee",
+      "size": 336
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/README.md",
+      "sha": "f8e40582598e5e8e8c48adf7870a5397dbd0b5dc",
+      "size": 7734
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/SHA256SUMS",
+      "sha": "05c31c30a421c999c29ffe2ba6994fe20e012d58",
+      "size": 3320
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/comparison-summary.csv",
+      "sha": "535354de1d26e526528fb2b5a775f8ae1b6be858",
+      "size": 807
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/comparison.csv",
+      "sha": "cffd8176310b3ddb2271b647cf236dcd0f94c8d5",
+      "size": 15918
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/arxiv-dyadelta-b2-seed1.json",
+      "sha": "d97bd788307ae8551a728aed2ece329141a1c827",
+      "size": 339
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/arxiv-dyadelta-b4-seed1.json",
+      "sha": "c079f83179af983ab07fbbe5cdb7d90d00548e9e",
+      "size": 339
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/ccnews-dyadelta-b2-seed1.json",
+      "sha": "d9a5c930962f0eb1895ccb0cc86c8ea2b472ba41",
+      "size": 340
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/ccnews-dyadelta-b4-seed1.json",
+      "sha": "3b9b62243a9a84a8908aa437923e2929e45626fe",
+      "size": 340
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/coco-dyadelta-b2-seed1.json",
+      "sha": "263186d037704713ac2217cbfe5fa8226af61c0f",
+      "size": 338
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/coco-dyadelta-b4-seed1.json",
+      "sha": "a7ff594294764805fc9190cef30c02304f12642a",
+      "size": 338
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/imagenet-dyadelta-b2-seed1.json",
+      "sha": "72f61e20348a702306985452a878f5eedd14be07",
+      "size": 342
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/imagenet-dyadelta-b4-seed1.json",
+      "sha": "28615c7283ee9a64be3c13b4df569345f8c9a1e6",
+      "size": 342
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/laion-dyadelta-b2-seed1.json",
+      "sha": "78c9bbba45a5793e6c58b050c42c0126419b5c44",
+      "size": 339
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/laion-dyadelta-b4-seed1.json",
+      "sha": "e3df6e8cd0c4bd0e7f8c1d2ed4f1184fcab55bb1",
+      "size": 339
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/landmark-dyadelta-b2-seed1.json",
+      "sha": "8a9332296cc24eacb3946ddcdc5c2894d85b65c4",
+      "size": 342
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/landmark-dyadelta-b4-seed1.json",
+      "sha": "c3ef5314ac1c6783696c59e3a0dee335bc33f758",
+      "size": 342
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/llama-dyadelta-b2-seed1.json",
+      "sha": "e3dc955d7f28079075b349097026148271f94e7d",
+      "size": 340
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/llama-dyadelta-b4-seed1.json",
+      "sha": "426622f88f21bc8fa891a57374d401edd58e39f4",
+      "size": 340
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/yahoo-dyadelta-b2-seed1.json",
+      "sha": "176f773323325344ca4d315dde047907b6171854",
+      "size": 339
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/configs/yahoo-dyadelta-b4-seed1.json",
+      "sha": "0d8ef5cb3cf0514b5f0903aff793d1508e3c3835",
+      "size": 339
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/integration/dyadelta.rs",
+      "sha": "4f4b039b3ac96c2bdfd72db6b7a0f33c7d2e69c7",
+      "size": 18420
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/native-test-evidence.txt",
+      "sha": "14c77a447a8f0e4d35e9107e2bfa726c66ef4cb9",
+      "size": 834
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/preflight-evidence.txt",
+      "sha": "8579271b9226a353a597cffd02540e613fbab11c",
+      "size": 1489
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/provenance.json",
+      "sha": "135aae3624b8e8a07a1f7d325e17b66443219860",
+      "size": 13050
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/arxiv-dyadelta-b2-seed1.json",
+      "sha": "782cab5229d876fb924971dbbdbed7bf5f5bc2dc",
+      "size": 2140
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/arxiv-dyadelta-b4-seed1.json",
+      "sha": "ce07064d8d3375d32fba6def96a9b36623d99ecf",
+      "size": 2144
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/ccnews-dyadelta-b2-seed1.json",
+      "sha": "344f9a92f64fd01116e7f8d2e1cdf1569a568ea8",
+      "size": 2143
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/ccnews-dyadelta-b4-seed1.json",
+      "sha": "e79850a86dff1fbdce36831c85c95c82e67649b5",
+      "size": 2146
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/coco-dyadelta-b2-seed1.json",
+      "sha": "8cfee6ac3e7e414e1cf5d025f4e1aa4392f92284",
+      "size": 2135
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/coco-dyadelta-b4-seed1.json",
+      "sha": "ada9a6f6972cd4c39215651c05a804460ea6132b",
+      "size": 2138
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/imagenet-dyadelta-b2-seed1.json",
+      "sha": "a1e0c9016eb021997ca93336652c7126dffa83de",
+      "size": 2147
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/imagenet-dyadelta-b4-seed1.json",
+      "sha": "009e745f930c2883f5755375c1f63899e662e660",
+      "size": 2146
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/laion-dyadelta-b2-seed1.json",
+      "sha": "626e2442eba81b04f66691b4ad2421ea8434ee4e",
+      "size": 2140
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/laion-dyadelta-b4-seed1.json",
+      "sha": "176c567430b704260795e85013540590477ebc12",
+      "size": 2139
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/landmark-dyadelta-b2-seed1.json",
+      "sha": "e796db47e236ab2405f57a6a7b3307e21afe7f0c",
+      "size": 2149
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/landmark-dyadelta-b4-seed1.json",
+      "sha": "0d8bd84a46cbbc6a285dc88275be4de5b56b9aad",
+      "size": 2146
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/llama-dyadelta-b2-seed1.json",
+      "sha": "520169751956ca4f2e45d5d74763a5cd7312e758",
+      "size": 2085
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/llama-dyadelta-b4-seed1.json",
+      "sha": "651f53d2a28feb5f45d1b2fee9058d6a07e4a017",
+      "size": 2081
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/yahoo-dyadelta-b2-seed1.json",
+      "sha": "f6745ed773da3ca5bff28be669bbc010afecb0a7",
+      "size": 2129
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/results/yahoo-dyadelta-b4-seed1.json",
+      "sha": "c64a637fdb7703e74d463da7a7dfa6c1366bc514",
+      "size": 2137
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/storage-comparison.csv",
+      "sha": "dea0abcd2abe3e2c20e1c2542aa03f10478600d8",
+      "size": 1048
+    },
+    {
+      "path": "benchmarks/candidate-2026-12-08/summary.csv",
+      "sha": "27bbe900128b129e3bd5329a5a0eb1cb2b59e4a9",
+      "size": 2904
+    },
+    {
+      "path": "benchmarks/configs/riq-top3-arxiv-seed1.json",
+      "sha": "863527cfe583441995f9792ddcbf7e727f9ee01c",
+      "size": 1064
+    },
+    {
+      "path": "benchmarks/configs/riq-top3-imagenet-seed1.json",
+      "sha": "eb7e7c5fb112d3bc7656709b3915af719a861705",
+      "size": 1067
+    },
+    {
+      "path": "benchmarks/configs/riq-top3-yahoo-seed1.json",
+      "sha": "961aabdaa0b80397c00c1e44cb0822747902c4f9",
+      "size": 1064
+    },
+    {
+      "path": "benchmarks/notebooks/RIQ-VQBench-Frontier-v5-TOP3.ipynb",
+      "sha": "5d2d9b6146961aa878815ddfa6f0451ef70d192a",
+      "size": 57821
+    },
+    {
+      "path": "benchmarks/provenance.json",
+      "sha": "721371ea28b0de3ad1289a9cf51c39cbf4c5db95",
+      "size": 1064
+    },
+    {
+      "path": "benchmarks/results/riq-top3-arxiv-seed1.json",
+      "sha": "e8bd71fb7a15fdac73a57809b14868867dca4c69",
+      "size": 28789
+    },
+    {
+      "path": "benchmarks/results/riq-top3-imagenet-seed1.json",
+      "sha": "6e5e517e6cf3d46d35a0300e06004b44fca9f979",
+      "size": 28749
+    },
+    {
+      "path": "benchmarks/results/riq-top3-yahoo-seed1.json",
+      "sha": "c6d3c0de01b99b4281d147d9c717140ea556d766",
+      "size": 28709
+    },
+    {
+      "path": "benchmarks/summary.csv",
+      "sha": "bb9c0f5adfdb8270e9286f8d1cd55e39f1b287ee",
+      "size": 7815
+    },
+    {
+      "path": "docs/AUDIT_2026-12-08.md",
+      "sha": "8390119c9cb4a40aa0a1aa08a9af5f71f28bf871",
+      "size": 3728
+    },
+    {
+      "path": "docs/EVALUATION.md",
+      "sha": "bd69412d335309fb583cf57deaa15e0389685349",
+      "size": 3628
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "sha": "d284545b19268969144f165c0d357a3eebce1a50",
+      "size": 2148
+    },
+    {
+      "path": "docs/METHOD.md",
+      "sha": "0ca1b6c2259dcf4147bec8ce223d1ba7a115ea35",
+      "size": 4854
+    },
+    {
+      "path": "docs/PERFORMANCE.md",
+      "sha": "fe735996fe6059f9f8a8091a40e6e03acc80f44d",
+      "size": 1372
+    },
+    {
+      "path": "docs/RELEASE_DRAFT.md",
+      "sha": "7cb1a6d2a1dbb0a41055f9d452978889ec62ae65",
+      "size": 2051
+    },
+    {
+      "path": "docs/RELEASE_GATES.md",
+      "sha": "5e1886308860603889ecb6ad2f202d931744b614",
+      "size": 3837
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "sha": "822e715f1a61b9388e386812d8a7b374038e25ba",
+      "size": 3793
+    },
+    {
+      "path": "docs/STANDALONE.md",
+      "sha": "befc1fd2db805098395863a7d43481d3864dcc0c",
+      "size": 2444
+    },
+    {
+      "path": "docs/STATISTICS.md",
+      "sha": "f10ff7ef7f4ea35d2857ddc10521aba17903f987",
+      "size": 2475
+    },
+    {
+      "path": "docs/THIRD_PARTY.md",
+      "sha": "118e0ac9d29fc63d05401dbe0036fb2af699b906",
+      "size": 1631
+    },
+    {
+      "path": "docs/assets/dyadelta-hero.svg",
+      "sha": "6e8437e22f8aa0a1bc130b7d73f892a9ee6c19f4",
+      "size": 3580
+    },
+    {
+      "path": "docs/assets/recall-candidate.svg",
+      "sha": "d281ab4ae35b6dad87d518898e291436c73f0fdb",
+      "size": 5038
+    },
+    {
+      "path": "examples/measure.rs",
+      "sha": "7614f411bae478eeca96f6b7ae5e5e688bafb8a4",
+      "size": 1730
+    },
+    {
+      "path": "examples/quickstart.rs",
+      "sha": "1875d214d8b0812b31c35ec6bc48ee65026468f5",
+      "size": 472
+    },
+    {
+      "path": "scripts/check_math.py",
+      "sha": "8ba880c5fd463dc5f8ec4892b4e93fe4d30973f1",
+      "size": 2160
+    },
+    {
+      "path": "scripts/paired_stats.py",
+      "sha": "aa6c6a671347cd965e08c9f1e29da2e3435bbb52",
+      "size": 6590
+    },
+    {
+      "path": "scripts/prepare_vqb.py",
+      "sha": "1af12827a2ab8793154fac15bb5c03d0701321b8",
+      "size": 3614
+    },
+    {
+      "path": "scripts/run_benchmark.py",
+      "sha": "5e09a4d1757b3dbd016471baeecf987e640873eb",
+      "size": 5261
+    },
+    {
+      "path": "scripts/validate_dataset.py",
+      "sha": "14434cbdb30a7954017a2326351dd646f4c08dc3",
+      "size": 1929
+    },
+    {
+      "path": "scripts/verify_candidate_results.py",
+      "sha": "1a5b983dd87d68c102ff14f7fd7a380e423760aa",
+      "size": 3951
+    },
+    {
+      "path": "scripts/verify_results.py",
+      "sha": "bbd8169aa3735730984775ee2ddd06c2e52b497f",
+      "size": 3951
+    },
+    {
+      "path": "src/lib.rs",
+      "sha": "55f38ad5ef0cf6e58860af48d596a05825312074",
+      "size": 11591
+    },
+    {
+      "path": "src/quantizers/riq_tangent.rs",
+      "sha": "c7126ac5d6f941c312057c5ed087d6a50f76ac2d",
+      "size": 11325
+    },
+    {
+      "path": "src/quantizers/riq_tangent_next.rs",
+      "sha": "30ca1959c79f9363806bca128d0b995c31b2e55d",
+      "size": 15145
+    },
+    {
+      "path": "tests/contracts.rs",
+      "sha": "5b619c6c1b354aec5c2f89b630c48494b7bb8856",
+      "size": 3685
+    },
+    {
+      "path": "tests/test_analysis.py",
+      "sha": "0c82f21250296cbb6641562b3c0c48732c2d1506",
+      "size": 874
+    }
+  ],
+  "publication_authorized": false,
+  "exclusions": [
+    "All private Git history and refs",
+    "Untracked files, local config, credentials, raw datasets and captures",
+    "docs/README_COMPETITIVE_REVIEW.md",
+    "docs/PUBLICATION_AUDIT.md",
+    "publication/preview-manifest.json",
+    "scripts/export_public_preview.py"
+  ],
+  "gates": [
+    "Owner confirms copyright and redistribution authority",
+    "Verify tags/other refs and repository metadata separately; use a new repository without private ancestry",
+    "Run fresh CI or restrict public preview to validated adapter with clear limitations",
+    "Independently inspect exported archive before publishing"
+  ]
+}

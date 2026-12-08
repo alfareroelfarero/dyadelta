@@ -1,0 +1,12 @@
+Supplied execution evidence, reviewed 2026-12-08. This is a transcribed summary, not the original full log.
+The supplied preflight archive `dyadelta-preflight-1796723136460648593.zip` (SHA-256 `3a7c7ca138bac031ee49c4bd51bc27c0ec272349715048117e628bfbea04fc74`) was CRC-checked. Its `build-status.json`, `logs/git-checkout.log`, `logs/full-tests.log`, `logs/build.log`, and `synthetic-status.json` report the exact candidate fork commit `85f61364a831bece471d109212aa1114ac298007`, Rust 1.100.1, 287 passed tests (233 + 54), one ignored, zero failed, successful release build and ten successful synthetic dataset smokes. The recorded binary SHA-256 `5b38661458d4106811df5181427600b1b37d2cab5b8bc81ea26b028bde0d12fd` matches the binary hash reported in the candidate run provenance. The binary and datasets were not supplied for independent rehashing; this is supplied execution evidence, not a fresh local or independent replication.
+
+From logs/full-tests.log:
+test result: ok. 233 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 12.03s
+test result: ok. 54 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+From logs/build.log:
+Finished `release` profile [optimized] target(s) in 13.80s
+
+Synthetic smoke: arxiv, ccnews, coco, hotpotqa, imagenet, landmark, laion, llama, msmarco, yahoo — passed. Synthetic smoke is not real-data benchmark evidence.

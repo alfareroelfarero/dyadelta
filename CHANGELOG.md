@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — prepublication audit (2026-12-08)
+
+- Record the supplied full native candidate suite (287 passed, 1 ignored), release build and ten synthetic smoke checks.
+- Distinguish the measured adapter, historical adapters, and experimental standalone API in documentation.
+- Separate integrity CI from native candidate compilation; preserve all original source and measurement bytes.
+- Prepare a history-free publication export; public release remains gated on rights and build status.
+
 ## Unreleased — candidate evidence (2026-12-08)
 
 - Preserve 16 exact candidate-only JSON results and configs from eight full VIBE datasets, plus the exact benchmark adapter, provenance, SHA-256 manifest and a derived comparison.

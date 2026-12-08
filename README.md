@@ -18,9 +18,9 @@ Dyadelta is an anchor-based lossy vector quantizer for embedding storage and sim
 | Nominal precision | Evaluated data | Implementation |
 |:---:|:---:|:---:|
 | **2 / 4 bits** | **6.10M base vectors** | **Rust** |
-| 8–16× nominal FP32 reduction | 8 full VIBE datasets · 16 runs | CPU benchmark adapter |
+| 8–16× nominal FP32 reduction (before overhead) | 8 full VIBE datasets · 16 runs | CPU benchmark adapter |
 
-> **Research candidate, December 2026.** The VQ-Bench adapter has been exercised on real data; the separate standalone crate remains experimental. Dyadelta is a quantizer, not a complete ANN index. No upstream acceptance, peer-reviewed paper, DOI or stable package release is claimed.
+> **Research candidate, December 2026.** The pinned VQ-Bench adapter completed a full native test suite (287 passed, one ignored), a release build, and eight full real-data evaluations in supplied execution logs; the separate standalone crate remains experimental. Dyadelta is a quantizer, not a complete ANN index. No upstream acceptance, peer-reviewed paper, DOI or stable package release is claimed.
 
 ## Why Dyadelta?
 
@@ -33,7 +33,7 @@ Dyadelta is an anchor-based lossy vector quantizer for embedding storage and sim
 
 ### Experiment with the standalone Rust API
 
-Clone the repository (access is required while it is private). The root crate declares no external dependencies and requires Rust 1.85+.
+Clone the repository. The root crate declares no external dependencies and requires Rust 1.85+.
 
 ```bash
 git clone https://github.com/alfareroelfarero/dyadelta.git
@@ -214,14 +214,14 @@ For the original same-protocol comparison, use [historical reproduction instruct
 ## Research status and limitations
 
 - [x] Exact benchmark adapter and 16 candidate aggregate reports archived.
-- [x] Six filtered native Dyadelta tests passed in the supplied Kaggle run.
+- [x] 287 full-suite tests passed (one ignored) and six filtered Dyadelta tests passed in supplied Kaggle logs.
 - [x] Three historical datasets reproduced to the reported Recall@10 precision.
 - [ ] Complete HotpotQA and MS MARCO.
 - [ ] Recover current per-query raw captures and reconcile candidate counts with published baselines.
 - [ ] Run multi-seed paired comparisons, complete native tests and standalone CI.
 - [ ] Clear copyright, dependency and private-history publication gates; prepare the preprint and upstream contribution.
 
-The current candidate bundle does not contain the original raw captures. COCO, Llama and LAION reveal important limitations relative to product-quantization methods; the Llama low-temperature exp-SOS metric is null in the original reports. GitHub CI has not passed; the last documented failures had unavailable job logs. There is no claim of production readiness, hardware-wide speedup, or universal algorithmic leadership.
+The current candidate bundle does not contain the original raw captures. COCO, Llama and LAION reveal important limitations relative to product-quantization methods; the Llama low-temperature exp-SOS metric is null in the original reports. The full pinned adapter suite passed in supplied Kaggle logs; fresh GitHub CI and the standalone build remain unverified. There is no claim of production readiness, hardware-wide speedup, or universal algorithmic leadership.
 
 [Release gates](docs/RELEASE_GATES.md) · [Statistics](docs/STATISTICS.md) · [Security](SECURITY.md) · [Rights and third-party code](docs/THIRD_PARTY.md) · [Changelog](CHANGELOG.md)
 
