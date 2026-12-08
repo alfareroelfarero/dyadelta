@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — candidate evidence (2026-12-08)
+
+- Preserve 16 exact candidate-only JSON results and configs from eight full VIBE datasets, plus the exact benchmark adapter, provenance, SHA-256 manifest and a derived comparison.
+- Document six passing filtered native candidate tests, two disk-blocked datasets, and the candidate-count mismatch with published baselines.
+- Add evidence verifier and release-readiness notes. No change to standalone crate version or public release status.
+
 ## 0.1.0-rc.3 (2026-12-08)
 
 - Add an experimental dependency-free standalone Rust crate, checked unit-vector API, versioned model envelope and contract tests.

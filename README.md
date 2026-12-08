@@ -2,11 +2,30 @@
 
 **Relational tangent-space vector quantization for compact similarity search.**
 
-Dyadelta is a research implementation of a lossy vector quantizer for normalized embeddings. It encodes an embedding relative to one of four learned unit anchors, quantizes its tangent direction, and stores an adaptive angular index. Similarity can be evaluated directly on packed codes.
+Dyadelta is a research implementation of a lossy vector quantizer for normalized embeddings, with an explicit norm-storage mode for non-unit vectors in the benchmark adapter. It encodes an embedding relative to one of four learned unit anchors, quantizes its tangent direction, and stores an adaptive angular index. Similarity can be evaluated directly on packed codes.
 
 This repository contains the exact Rust implementations used in the December 2026 VQ-Bench experiment, an integration tool, the original experimental notebook and all 54 aggregate result records. It is a research release candidate, not an ANN index, production SDK or LLM training system. A separate experimental standalone Rust crate is included; the published results apply only to the unchanged VQ-Bench adapters.
 
-## Results
+## Latest candidate evaluation (2026-12-08)
+
+**16 completed configurations / 20 planned, eight full VIBE datasets, 6,098,929 base vectors.** Six filtered native Dyadelta tests passed in the pinned VQ-Bench fork. Two datasets were skipped by the disk guard, not by quantizer failure. All 16 original result JSONs and configs are preserved with checksums. See [candidate evidence and protocol](benchmarks/candidate-2026-12-08/README.md), [summary CSV](benchmarks/candidate-2026-12-08/summary.csv), [provenance](benchmarks/candidate-2026-12-08/provenance.json), and [exploratory comparison](benchmarks/candidate-2026-12-08/comparison-summary.csv).
+
+| Dataset | Recall@10 2b | Recall@10 4b |
+|---|---:|---:|
+| arxiv | 86.99% | 95.70% |
+| ccnews | 87.64% | 96.06% |
+| coco | 39.03% | 76.06% |
+| imagenet | 76.93% | 89.13% |
+| laion | 52.46% | 80.85% |
+| landmark | 87.26% | 96.03% |
+| llama | 22.04% | 59.56% |
+| yahoo | 80.80% | 94.07% |
+
+The August 2026 published baselines used 1000 candidates per query versus 100 for this run. The exploratory comparison is not an official ranking or evidence of statistically established accuracy superiority. See the candidate report for scope, weaknesses and missing raw captures.
+
+Verify the imported evidence with `python3 scripts/verify_candidate_results.py`.
+
+## Historical same-protocol comparison (three datasets)
 
 Fixed configuration: **RIQ Tangent Next**, no refinement, no debias, unit-vector mode. Best baseline Recall and fastest baseline median latency are separate extrema among the tested EDEN, E-RaBitQ and TurboQuant configurations at the same nominal bit budget.
 

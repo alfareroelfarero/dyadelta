@@ -20,3 +20,9 @@ Reference snapshot: e08a09c98e982c061c376d0d387b0acff087803b. Historical adapter
 No gate is closed merely because a file was added. The historical benchmark is not evidence that the standalone implementation passes. Do not publish a stable release or change repository visibility until rights, security and reproducibility have been reviewed.
 
 See [audit record](AUDIT_2026-12-08.md) for actually executed checks and blockers. The standalone Cargo manifest has publish=false intentionally.
+
+## Candidate evidence update (2026-12-08)
+
+- Candidate fork at 85f61364a831bece471d109212aa1114ac298007: filtered native tests 6/6 passed in the supplied log; 16/20 real configurations completed, 16 exact result files and configs imported. This does not close standalone native validation or full-suite CI.
+- Remaining before a stable release: raw capture recovery, two disk-blocked datasets, matched-protocol competitive runs, multi-seed uncertainty, independent replication, CI and rights/history review. Research pre-release documentation prepared; no tag, DOI or stable release is claimed.
+- See [candidate report](../benchmarks/candidate-2026-12-08/README.md).

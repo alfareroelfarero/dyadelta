@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "name": "imagenet-dyadelta-b4-seed1",
+    "seed": 1,
+    "k": [
+      1,
+      10,
+      100
+    ],
+    "temp": [
+      0.05,
+      0.2,
+      1.0
+    ],
+    "n_reconstruct": 10000,
+    "n_fit": 25000,
+    "timestamp": 1796726072,
+    "threads": 1,
+    "cores": 4,
+    "arch": "x86_64",
+    "os": "linux"
+  },
+  "datasets": [
+    {
+      "dataset": "imagenet-clip-512-normalized",
+      "dim": 512,
+      "n_base": 1281167,
+      "n_eval": 1000,
+      "n_candidates": 100,
+      "n_reconstruct": 10000,
+      "methods": [
+        {
+          "label": "Dyadelta (b=4, debias=false, sweeps=0, unit=true)",
+          "bits_per_dim": 4.01573,
+          "model_bits_per_dim": 0.00010108,
+          "code_bits_per_dim": 4.01563,
+          "fit_s": 3.74629,
+          "fit_peak_bytes": 103323832,
+          "encode_s": 52.9619,
+          "encode_peak_bytes": 2363639,
+          "encode_peak_bytes_per_vec": 1.84491,
+          "score_us": {
+            "avg": 130.089,
+            "p50": 125.451,
+            "p90": 138.424,
+            "p99": 185.725
+          },
+          "recon_us": 7.35382,
+          "mse_score": 0.0000841811,
+          "bias_score": 0.00557718,
+          "mse_recon": 0.0128019,
+          "bias_recon": 0.0000305299,
+          "recalls": {
+            "1": 0.853,
+            "10": 0.8913,
+            "100": 1.0
+          },
+          "sos": {
+            "1": 0.999443,
+            "10": 0.999504,
+            "100": 1.0
+          },
+          "exp_sos": {
+            "0.05": {
+              "1": 0.995265,
+              "10": 0.996099,
+              "100": 1.0
+            },
+            "0.2": {
+              "1": 0.997993,
+              "10": 0.998309,
+              "100": 1.0
+            },
+            "1": {
+              "1": 0.999526,
+              "10": 0.99959,
+              "100": 1.0
+            }
+          },
+          "score_kl": {
+            "0.05": 0.00259693,
+            "0.2": 0.000170788,
+            "1": 6.89525e-6
+          },
+          "score_tv": {
+            "0.05": 0.024572,
+            "0.2": 0.00628524,
+            "1": 0.00126203
+          }
+        }
+      ]
+    }
+  ]
+}

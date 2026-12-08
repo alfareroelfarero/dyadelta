@@ -1,0 +1,15 @@
+Excerpt from yahoo/logs/candidate-tests.log in the supplied archive (not the full log):
+
+['cargo', '+1.100.1', 'test', '--release', '--locked', 'dyadelta']
+
+running 6 tests
+test quantizers::dyadelta::upstream_contracts::dyadelta_build_rejects_bad_parameters ... ok
+test quantizers::dyadelta::tests::dyadelta_unit_budget ... ok
+test quantizers::dyadelta::tests::dyadelta_gain_contract ... ok
+test quantizers::dyadelta::upstream_contracts::dyadelta_cache_is_model_specific ... ok
+test quantizers::dyadelta::tests::dyadelta_contract ... ok
+test quantizers::dyadelta::upstream_contracts::dyadelta_dimensions_and_chunking ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 228 filtered out; finished in 0.22s
+
+This filtered test invocation does not establish a pass of the complete VQ-Bench suite or the standalone crate.

@@ -1,0 +1,313 @@
+{
+  "archive": "dyadelta-only-v2-seed1-diagnostics.zip",
+  "archive_sha256": "a382dcda838f9db3b580694fb5d68f5c7c8149c2096b34de5e7c70b03180c3e0",
+  "archive_crc_check": "passed",
+  "archive_members": 175,
+  "source": "user-supplied Kaggle diagnostics",
+  "candidate_commit": "85f61364a831bece471d109212aa1114ac298007",
+  "upstream_commit": "10250332708c4b09fad60feb7301486ea4c3d786",
+  "hf_revision": "07b387891a221b7b073b83d2f752b76462e5fa03",
+  "toolchain": "1.100.1",
+  "binary_sha256": "5b38661458d4106811df5181427600b1b37d2cab5b8bc81ea26b028bde0d12fd",
+  "lock_sha256": "20bb5809f44442b610ec19795e9c70b2929482a8c6008307126aa7ca14f816b9",
+  "numpy": "2.1.3",
+  "h5py": "3.14.0",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "logical_cpus": 4,
+  "threads": 1,
+  "stream": true,
+  "fresh": true,
+  "independent_batches": true,
+  "seed": 1,
+  "n_fit": 25000,
+  "n_reconstruct": 10000,
+  "n_eval": 1000,
+  "n_candidates": 100,
+  "completed": 16,
+  "planned": 20,
+  "verified_archive_hashes": 40,
+  "raw_bytes_reported": 758598460,
+  "raw_in_archive": false,
+  "datasets": [
+    {
+      "ds": "arxiv",
+      "dataset": "arxiv-nomic-768-normalized",
+      "dim": 768,
+      "n_base": 1344643,
+      "source_sha256": "8be0993b978b0d0ef023d21d878251a5ed09e058adb25994553c08388d37d414",
+      "source_size": 4135431488,
+      "formatted_sha256": "c110539829bab907b4d2758cfe69e27b5b39df186f1706d58c3422766a12cf91",
+      "merged_sha256": "3aadc0ae97a86e1f1702feeb2f5763a7fafde8c57de3a69fdb77bbf859edfdff",
+      "merged_in_repository": false
+    },
+    {
+      "ds": "ccnews",
+      "dataset": "ccnews-nomic-768-normalized",
+      "dim": 768,
+      "n_base": 495328,
+      "source_sha256": "c3a498239eea772b7b736f31c25f8dff089f349352ec523b0d9cb694c71f1df3",
+      "source_size": 1526335808,
+      "formatted_sha256": "15998a2ad0e9417c63d8c604c3ed139d86f77d017b6f03e28fcb25aaca94aae7",
+      "merged_sha256": "bf19e1c8de1390b687b7e22837ed9a7f2d8fee440ce138819e06f6f5b0c13e87",
+      "merged_in_repository": false
+    },
+    {
+      "ds": "coco",
+      "dataset": "coco-nomic-768-normalized",
+      "dim": 768,
+      "n_base": 282360,
+      "source_sha256": "dd6391da4e010071832346e65ceb2e86adfd08ca83d7e0513d9ffac74e5e9131",
+      "source_size": 1268093600,
+      "formatted_sha256": "fd3dcbab1def84195e447ca31034a0b68bc2ef15a0fea22499e6332a172b5542",
+      "merged_sha256": "a65e233525744c03ece61b728d5a3aaea3bc617c60be6a5ab07a5ae914ebfdb3",
+      "merged_in_repository": false
+    },
+    {
+      "ds": "imagenet",
+      "dataset": "imagenet-clip-512-normalized",
+      "dim": 512,
+      "n_base": 1281167,
+      "source_sha256": "6899ae09fa8b51eb8261ce793a4298cfdc1de2e0db0f25a6b8403d51fe93c19a",
+      "source_size": 2627494208,
+      "formatted_sha256": "6870434fdca7cea53ac64bb2967719a8885cf4ba2a708be1e9f6f1d6e030c5c8",
+      "merged_sha256": "51709d154831b2c53071966efbed5482143db99bec2e3ae883ea0413c605afe2",
+      "merged_in_repository": false
+    },
+    {
+      "ds": "laion",
+      "dataset": "laion-clip-512-normalized",
+      "dim": 512,
+      "n_base": 1000448,
+      "source_sha256": "a152088cefc13ac9fdfaa1722ae40a67a3a3b6598d764bf01ab162a61a2d1be9",
+      "source_size": 4499230400,
+      "formatted_sha256": "25a7583f70cb6cbffe0a6e12186c582336820fb601acff09aa07b19a52944af6",
+      "merged_sha256": "52b2ca40d9d6e219daa7ac9efd6d0f8a333c951fa7bcfd3ff3874a2055b0d7d1",
+      "merged_in_repository": false
+    },
+    {
+      "ds": "landmark",
+      "dataset": "landmark-nomic-768-normalized",
+      "dim": 768,
+      "n_base": 760757,
+      "source_sha256": "9e870c21f3a33cea1adb9055ce0e7af0988557b5e4e21485a661f40365be286a",
+      "source_size": 2341733696,
+      "formatted_sha256": "96c7716280bbdf165ed3ee534f83459114dded66e64d7f003afc56387fa92dc4",
+      "merged_sha256": "c6c646fb9075b1cad863a354fb183cc4dac2cc2023a887507e9e46c3bdea46f1",
+      "merged_in_repository": false
+    },
+    {
+      "ds": "llama",
+      "dataset": "llama-128-ip",
+      "dim": 128,
+      "n_base": 256921,
+      "source_sha256": "43c6a366d1e7dfd9e331e712708a664f91f8dbda1928c9923ef730d6718a2f52",
+      "source_size": 367071696,
+      "formatted_sha256": "ba1f77d3516451d4d772ed04fb33965d0b1f86ba401ba8522d0ca32139e8d5f0",
+      "merged_sha256": "dad6d6da204100d3acfedbff44fa7ec669aba503039e029d284331b061b06bce",
+      "merged_in_repository": false
+    },
+    {
+      "ds": "yahoo",
+      "dataset": "yahoo-minilm-384-normalized",
+      "dim": 384,
+      "n_base": 677305,
+      "source_sha256": "8b0519850249d7ea4aea258eb43ae837dca1bb2f7a85ee0a5145afdb699c4136",
+      "source_size": 1043492672,
+      "formatted_sha256": "39bd37e07bde26050e49484422edc9f743d55aaf29cd9e0d5dfe924006a2dc75",
+      "merged_sha256": "a92eee06844ac8ab94b131ede2ef7ae1546b6609e0caa54ae33412f440b3ab97",
+      "merged_in_repository": false
+    }
+  ],
+  "runs": [
+    {
+      "dataset": "arxiv",
+      "b": 2,
+      "result": "results/arxiv-dyadelta-b2-seed1.json",
+      "config": "configs/arxiv-dyadelta-b2-seed1.json",
+      "result_sha256": "aafcdf5e4cc42c4832238df6e6bdf390737d65294c471386152f37ac4b0e22aa",
+      "config_sha256": "8de8fb111e2c93b5b84be83bcb34c1d2183a6169426da90b9ede842c2993f24b",
+      "raw_sha256": "bf305c25f083f00e63a0a46978fb5d3077efb7a5556654ff0e4976409355a9d3",
+      "raw_bytes": 62772404,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "arxiv",
+      "b": 4,
+      "result": "results/arxiv-dyadelta-b4-seed1.json",
+      "config": "configs/arxiv-dyadelta-b4-seed1.json",
+      "result_sha256": "826e90552f71ef63c89f23914903090652d9f871dee535c663867bb31f11eeac",
+      "config_sha256": "d7e7f71cd1c699d607bb911a7f7701ef1b44224cdb0f4e4bd62eec6529699b91",
+      "raw_sha256": "715e5d8e4da2c44d75e539572ea46ada96a40f651f43294aa086e80049392050",
+      "raw_bytes": 62772404,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "ccnews",
+      "b": 2,
+      "result": "results/ccnews-dyadelta-b2-seed1.json",
+      "config": "configs/ccnews-dyadelta-b2-seed1.json",
+      "result_sha256": "4eb0158e53575a9254a692731fe98212df57527b5b6a3680e243a1dff45b8892",
+      "config_sha256": "859d5f50fff484fcc68bd2e3f4beb5709b8ff2e45889c7a4c497ad7d9ec3e61c",
+      "raw_sha256": "fcef650966bb9b7b2f3d32f07d57b6600dec3c0ce0e0b9b516cb12034b837aa6",
+      "raw_bytes": 62772406,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "ccnews",
+      "b": 4,
+      "result": "results/ccnews-dyadelta-b4-seed1.json",
+      "config": "configs/ccnews-dyadelta-b4-seed1.json",
+      "result_sha256": "19e840ed5823563bd2aa846387e8865982806b7f515c252a01179ff554f21bbf",
+      "config_sha256": "12dddd2726ac45751b65dc5ce06ec98adb9d67088230af15f0d4b5730049f082",
+      "raw_sha256": "f12b0616b3bd5363294653a645b24354b7728ae1138ad161994ef8ae695d5587",
+      "raw_bytes": 62772406,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "coco",
+      "b": 2,
+      "result": "results/coco-dyadelta-b2-seed1.json",
+      "config": "configs/coco-dyadelta-b2-seed1.json",
+      "result_sha256": "c86ada7c7986906cc437500fb28454f1f1baaa62aa553939107a2e154232885b",
+      "config_sha256": "4ab478a6b423532dd45974179ecafc241d3eddc6e6be5383fa7ab35d2ce74aea",
+      "raw_sha256": "63b838482514ebaf61082078613ee9d892295f214327f37bff6fe96b85d196d9",
+      "raw_bytes": 62772402,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "coco",
+      "b": 4,
+      "result": "results/coco-dyadelta-b4-seed1.json",
+      "config": "configs/coco-dyadelta-b4-seed1.json",
+      "result_sha256": "fb83a6d731ffeca586227aaaa824e41d1d72acf2098c5c11dfdc825bd93b5229",
+      "config_sha256": "c97a4df25ba02269ba02a17fc69288c3911a0e1cd9595b7263d13245f8200302",
+      "raw_sha256": "d616b2f2abae9194f3bff7dcef8ee9d4ebf96703b4278b4b25acae988e665ec7",
+      "raw_bytes": 62772402,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "imagenet",
+      "b": 2,
+      "result": "results/imagenet-dyadelta-b2-seed1.json",
+      "config": "configs/imagenet-dyadelta-b2-seed1.json",
+      "result_sha256": "14f5c934c1e5d7c0473a81d77cd8a3c31a5463b7efef2b8e9f72ffdb9365ea9a",
+      "config_sha256": "318108bf16d762a20dfe1520b68f6143c18c8d57433376d08b5ae9d57fa81f57",
+      "raw_sha256": "9a12fe5a363c2159985b1952d814de4d4d7ec054b70ad3de2ce0b585a6b4b9ec",
+      "raw_bytes": 42292409,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "imagenet",
+      "b": 4,
+      "result": "results/imagenet-dyadelta-b4-seed1.json",
+      "config": "configs/imagenet-dyadelta-b4-seed1.json",
+      "result_sha256": "1ff4cc9a3daf96cc51eeeaa71b611c6d086c4edd3e5469bdcbf43fb80014ef7e",
+      "config_sha256": "d9bf4010dc780cfb5e9c459fb4c6ced79447b0c3c9caeea172ab845a82ddb0bc",
+      "raw_sha256": "617dff1fb110898407f0c1b032285a8255aea918624d58fd492591648df97cdc",
+      "raw_bytes": 42292409,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "laion",
+      "b": 2,
+      "result": "results/laion-dyadelta-b2-seed1.json",
+      "config": "configs/laion-dyadelta-b2-seed1.json",
+      "result_sha256": "44f6116485474bb01dcf7e6c60c64c8f1eebb31f02b37e2017d76095cd1981f9",
+      "config_sha256": "8f1583da44a5c97d27037634bb41a023f2eaabd0664ac235d98caa15529ce6c3",
+      "raw_sha256": "fe442841ff5343535f5d1787c1aa7840580d6185b5de191e1ffbe88c9ef491e8",
+      "raw_bytes": 42292403,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "laion",
+      "b": 4,
+      "result": "results/laion-dyadelta-b4-seed1.json",
+      "config": "configs/laion-dyadelta-b4-seed1.json",
+      "result_sha256": "dde851d8b8f1b0954e95d635ab5055034521711d61bbb6f6c9733ef19434dc67",
+      "config_sha256": "505537a3ef1fc05e7b50b72f55b7f5f7eeaff644ce76111ae5ebb843f094b29d",
+      "raw_sha256": "437ee93837be23672a83b6505ea28cd9e7095d50b428629893a426ecf8084db5",
+      "raw_bytes": 42292403,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "landmark",
+      "b": 2,
+      "result": "results/landmark-dyadelta-b2-seed1.json",
+      "config": "configs/landmark-dyadelta-b2-seed1.json",
+      "result_sha256": "4ea93040737975e18979095795e5e0792cecde5e3c84eb6fbdb095fe1b53c628",
+      "config_sha256": "df13870e833e13b5ce20da4011b10bdae372920c955d072add2b00cdcc3c8dbf",
+      "raw_sha256": "27f328f49adb1b79a51c51f933f581520c5080e5b4cf9963c7d33311a0cf6292",
+      "raw_bytes": 62772410,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "landmark",
+      "b": 4,
+      "result": "results/landmark-dyadelta-b4-seed1.json",
+      "config": "configs/landmark-dyadelta-b4-seed1.json",
+      "result_sha256": "90a0c40ac31d671d6b58626a443bf8772516a7e45763e228ebdb78f73eeb1262",
+      "config_sha256": "07135d0630688072c45d491213ba91508a488d58b74963a4f5112fea33f0fa5e",
+      "raw_sha256": "3e12e201f35170d78d547aae5cbfe60e9c3341e6c9cca880c72c2a35bd75780a",
+      "raw_bytes": 62772410,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "llama",
+      "b": 2,
+      "result": "results/llama-dyadelta-b2-seed1.json",
+      "config": "configs/llama-dyadelta-b2-seed1.json",
+      "result_sha256": "63f58d86510af01af96278b98aaa6987099a82220a22e73167b243432f66649d",
+      "config_sha256": "d7a74edbf69b7891b467c98725dc4c201b3711738f6aadf9294f7a1526aa0df3",
+      "raw_sha256": "93655fd04182c0cded25245278ffea3e64e5c4fca07ac2fb8b03bc00d74e3da5",
+      "raw_bytes": 11572391,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "llama",
+      "b": 4,
+      "result": "results/llama-dyadelta-b4-seed1.json",
+      "config": "configs/llama-dyadelta-b4-seed1.json",
+      "result_sha256": "3da013f8bb0f268c624a9d06457e1775b48d459fa3b6c2895b254faec7f474d7",
+      "config_sha256": "eb8eac71da49b614795f7bc33e4f47a756fc22a70e7cb9c703dcd1f3aa116069",
+      "raw_sha256": "9e5a2908b6ee2be02e8f082e4d05d376c635a3ea491dbd06583069078f62ff7f",
+      "raw_bytes": 11572391,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "yahoo",
+      "b": 2,
+      "result": "results/yahoo-dyadelta-b2-seed1.json",
+      "config": "configs/yahoo-dyadelta-b2-seed1.json",
+      "result_sha256": "f8eef451f381f5d14e1cfefb48edbb5aaa8c66fe236cd7ed36dc6bcc479241b6",
+      "config_sha256": "967eedb4e6d2a470d68a69cf799323089ffd5b779977c31f556d9a52c887b54a",
+      "raw_sha256": "e0eabc9e94ce8b7d58cc18104eb7d26bf748750566b3a79d901b32436924e80d",
+      "raw_bytes": 32052405,
+      "raw_in_archive": false
+    },
+    {
+      "dataset": "yahoo",
+      "b": 4,
+      "result": "results/yahoo-dyadelta-b4-seed1.json",
+      "config": "configs/yahoo-dyadelta-b4-seed1.json",
+      "result_sha256": "9a9b2ee0223992cebb89ff6f8aaef6a28700d4c2c2b2dea9eb1b3a2487fdbe76",
+      "config_sha256": "8ea1f56b6ca9a4e5f2124a3631a212727ae87b73488a0212fafb9c1d45466192",
+      "raw_sha256": "b670ab01cfab6b8dbadb3137a9ad0b8378886b147b28528bbaf6ea84b750c30b",
+      "raw_bytes": 32052405,
+      "raw_in_archive": false
+    }
+  ],
+  "skipped": [
+    {
+      "ds": "hotpotqa",
+      "state": "needs_disk",
+      "free_gib": 18.28,
+      "estimated_need_gib": 28.5
+    },
+    {
+      "ds": "msmarco",
+      "state": "needs_disk",
+      "free_gib": 18.28,
+      "estimated_need_gib": 70.46
+    }
+  ]
+}

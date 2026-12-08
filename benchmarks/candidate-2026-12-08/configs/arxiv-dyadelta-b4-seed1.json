@@ -1,0 +1,29 @@
+{
+  "datasets": [
+    "arxiv"
+  ],
+  "seed": 1,
+  "n_fit": 25000,
+  "n_reconstruct": 10000,
+  "n_eval": 1000,
+  "k": [
+    1,
+    10,
+    100
+  ],
+  "temp": [
+    0.05,
+    0.2,
+    1
+  ],
+  "methods": [
+    {
+      "name": "dyadelta",
+      "b": 4,
+      "debias": false,
+      "sweeps": 0,
+      "unit": true
+    }
+  ],
+  "threads": 1
+}
