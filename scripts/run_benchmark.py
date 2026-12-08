@@ -7,6 +7,8 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
+from validate_dataset import validate, SPECS
 import subprocess
 from prepare_vqb import ROOT, prepare, PIN, MODULES
 
@@ -21,7 +23,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", choices=["yahoo", "imagenet", "arxiv"])
     parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--data-file", type=Path, required=True)
+    parser.add_argument("--formatted-sha256", required=True)
+    parser.add_argument("--source-sha256", required=True)
+    parser.add_argument("--source-file", type=Path)
+    parser.add_argument("--toolchain", default="1.100.1")
     args = parser.parse_args()
+    for key in ("formatted_sha256", "source_sha256"):
+        value = getattr(args,key).lower()
+        if not re.fullmatch(r"[a-f0-9]{64}",value):
+            parser.error(f"Invalid digest: {key}")
+        setattr(args,key,value)
+    data = args.data_file.resolve(strict=True)
+    dataset_meta = validate(data,args.dataset,args.formatted_sha256)
+    if args.source_file and sha(args.source_file) != args.source_sha256:
+        raise ValueError("Original source hash mismatch")
+    dataset_meta.update(source_sha256=args.source_sha256,source_bytes_verified=bool(args.source_file))
     if args.seed < 0:
         parser.error("seed must be nonnegative")
     path = prepare(ROOT / ".work/vq-bench")
@@ -29,9 +46,12 @@ def main():
     config["seed"] = args.seed
     dest = ROOT / ".work/runs" / (args.dataset + "-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f"))
     dest.mkdir(parents=True)
+    data_dir=dest / "data"
+    data_dir.mkdir()
+    (data_dir / (SPECS[args.dataset][0]+".hdf5")).symlink_to(data)
     conf = dest / f"riq-top3-{args.dataset}-seed{args.seed}.json"
     conf.write_text(json.dumps(config, indent=2) + "\n")
-    env = dict(os.environ, RAYON_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", VQB_RESULTS_DIR=str(dest / "results"), VQB_CODES_DIR=str(dest / "codes"), VQB_DATA_DIR=str(path / "data"))
+    env = dict(os.environ, RAYON_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", VQB_RESULTS_DIR=str(dest / "results"), VQB_CODES_DIR=str(dest / "codes"), VQB_DATA_DIR=str(data_dir))
     def run(*cmd):
         with (dest / "run.log").open("a", encoding="utf-8") as log:
             log.write(repr(cmd) + "\n")
@@ -43,12 +63,18 @@ def main():
                 log.flush()
             if p.wait():
                 raise subprocess.CalledProcessError(p.returncode, cmd)
-    run("cargo", "test", "--release", "--locked", "riq_tangent")
-    run("cargo", "build", "--release", "--locked")
+    for key in ("RUSTFLAGS","CARGO_ENCODED_RUSTFLAGS","RUSTC","RUSTC_WRAPPER","RUSTC_WORKSPACE_WRAPPER"):
+        env.pop(key,None)
+    tool="+"+args.toolchain
+    run("cargo", tool, "test", "--release", "--locked", "riq_tangent")
+    run("cargo", tool, "build", "--release", "--locked")
     binary = path / "target/release/vqb"
-    provenance = {"upstream": PIN, "source_blobs": MODULES, "config_sha256": sha(conf), "binary_sha256": sha(binary), "cargo_lock_sha256": sha(path / "Cargo.lock"), "platform": platform.platform(), "compiler": subprocess.check_output(["rustc", "-Vv"], text=True), "threads": 1, "stream": True}
+    provenance = {"upstream": PIN, "source_blobs": MODULES, "config_sha256": sha(conf), "binary_sha256": sha(binary), "cargo_lock_sha256": sha(path / "Cargo.lock"), "platform": platform.platform(), "compiler": subprocess.check_output(["rustc", tool, "-Vv"], text=True), "threads": 1, "stream": True, "dataset":dataset_meta}
     (dest / "provenance.json").write_text(json.dumps(provenance, indent=2))
-    run(binary, "data", "get", args.dataset, "--stream")
+    cpu=Path("/proc/cpuinfo")
+    if cpu.exists():
+        (dest/"cpuinfo.txt").write_text(cpu.read_text())
+    run(binary, "data", "info", args.dataset)
     run(binary, "run", conf, "--dry-run", "--stream")
     run(binary, "run", conf, "--fresh", "--stream")
     result = dest / "results" / (conf.stem + ".json")
@@ -59,6 +85,11 @@ def main():
     with raw.open("rb") as f:
         if f.read(4) != b"VQBR":
             raise RuntimeError("Invalid raw header")
+    ds=d["datasets"][0]
+    if (ds["dataset"],ds["dim"],ds["n_base"])!=SPECS[args.dataset] or ds["n_eval"]!=1000 or ds["n_candidates"]!=100:
+        raise RuntimeError("Unexpected dataset metadata")
+    if sha(data)!=args.formatted_sha256:
+        raise RuntimeError("Dataset changed during experiment")
     (dest / "complete.json").write_text(json.dumps({"result_sha256": sha(result), "raw_sha256": sha(raw)}, indent=2))
     print("Results:", dest)
 

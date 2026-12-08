@@ -38,10 +38,11 @@ cargo test --release --locked riq_tangent
 cargo build --release --locked
 ./target/release/vqb show quantizers
 cd ../..
-python3 scripts/run_benchmark.py yahoo
+python3 scripts/run_benchmark.py yahoo --data-file /path/to/formatted.hdf5 \
+  --formatted-sha256 YOUR_FORMATTED_SHA256 --source-sha256 YOUR_SOURCE_SHA256
 ```
 
-The runner uses full datasets, one thread, streamed storage, and fresh encoding; run ImageNet and ArXiv separately with the same command. For Kaggle use the [original notebook](benchmarks/notebooks/RIQ-VQBench-Frontier-v5-TOP3.ipynb). The notebook's final archive stage can require substantial disk space. Save JSON and raw captures separately before archiving.
+The runner requires an already formatted HDF5 and independently obtained hashes (replace the placeholders). Install h5py and NumPy for dataset validation; install Rust 1.100.1 via rustup for the default runner. It validates all normalized rows and candidate IDs, uses full datasets, one thread, streamed storage, and fresh encoding. Run ImageNet and ArXiv separately. For Kaggle use the [original notebook](benchmarks/notebooks/RIQ-VQBench-Frontier-v5-TOP3.ipynb). The notebook's final archive stage can require substantial disk space. Save JSON and raw captures separately before archiving.
 
 ## Standalone API (experimental, not benchmarked)
 
@@ -59,6 +60,8 @@ See [the standalone API and format](docs/STANDALONE.md) and [release gates](docs
 - [Reproduction and evidence status](docs/REPRODUCIBILITY.md)
 - [All 54 measurements](benchmarks/summary.csv)
 - [Upstream integration](docs/INTEGRATION.md)
+- [Performance evaluation](docs/PERFORMANCE.md)
+- [Third-party rights and release restrictions](docs/THIRD_PARTY.md)
 
 ## Citation and license
 
