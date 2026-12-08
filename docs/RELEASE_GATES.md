@@ -18,3 +18,5 @@ Reference snapshot: e08a09c98e982c061c376d0d387b0acff087803b. Historical adapter
 | 12 release | documentation and release candidate | all publication gates, no unsupported claims |
 
 No gate is closed merely because a file was added. The historical benchmark is not evidence that the standalone implementation passes. Do not publish a stable release or change repository visibility until rights, security and reproducibility have been reviewed.
+
+See [audit record](AUDIT_2026-12-08.md) for actually executed checks and blockers. The standalone Cargo manifest has publish=false intentionally.

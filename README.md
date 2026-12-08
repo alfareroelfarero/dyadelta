@@ -62,6 +62,7 @@ See [the standalone API and format](docs/STANDALONE.md) and [release gates](docs
 - [Upstream integration](docs/INTEGRATION.md)
 - [Performance evaluation](docs/PERFORMANCE.md)
 - [Statistical protocol](docs/STATISTICS.md)
+- [Executed audit and open release gates](docs/AUDIT_2026-12-08.md)
 - [Third-party rights and release restrictions](docs/THIRD_PARTY.md)
 
 ## Citation and license

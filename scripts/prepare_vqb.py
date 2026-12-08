@@ -30,9 +30,26 @@ def prepare(path):
         git(path, "checkout", "--detach", PIN)
     if git(path, "rev-parse", "HEAD").decode().strip() != PIN:
         raise RuntimeError("Unexpected upstream HEAD; use a fresh checkout")
+    if git(path, "remote", "get-url", "origin").decode().strip() != URL:
+        raise RuntimeError("Unexpected origin URL")
     changed = set(git(path, "diff", "--name-only", "HEAD").decode().splitlines())
     if changed - {REGISTRY}:
         raise RuntimeError(f"Unexpected tracked changes: {changed}")
+    allowed = {f"src/quantizers/{name}" for name in MODULES}
+    untracked = set(git(path,"ls-files","--others","--exclude-standard","-z").decode().rstrip("\0").split("\0")) - {""}
+    if untracked - allowed:
+        raise RuntimeError(f"Unexpected untracked files: {untracked-allowed}")
+    for name in [REGISTRY, *allowed]:
+        if (path/name).is_symlink():
+            raise RuntimeError(f"Refusing symlink: {name}")
+    for name in (".cargo/config", ".cargo/config.toml"):
+        if (path/name).exists():
+            try:
+                expected=git(path,"show",f"{PIN}:{name}")
+            except subprocess.CalledProcessError as e:
+                raise RuntimeError(f"Unexpected build config: {name}") from e
+            if (path/name).read_bytes()!=expected:
+                raise RuntimeError(f"Unexpected build config: {name}")
     original = git(path, "show", f"{PIN}:{REGISTRY}")
     marker = b"    e_rabitq => ERaBitQ,\n"
     if original.count(marker) != 1:
