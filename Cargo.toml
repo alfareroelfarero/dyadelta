@@ -1,0 +1,15 @@
+[package]
+name = "dyadelta"
+version = "0.1.0-rc.3"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+description = "Experimental anchor-based tangent-space vector quantization"
+repository = "https://github.com/alfareroelfarero/dyadelta"
+readme = "README.md"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

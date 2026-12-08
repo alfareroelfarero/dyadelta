@@ -4,7 +4,7 @@
 
 Dyadelta is a research implementation of a lossy vector quantizer for normalized embeddings. It encodes an embedding relative to one of four learned unit anchors, quantizes its tangent direction, and stores an adaptive angular index. Similarity can be evaluated directly on packed codes.
 
-This repository contains the exact Rust implementations used in the December 2026 VQ-Bench experiment, an integration tool, the original experimental notebook and all 54 aggregate result records. It is an integration-first research release candidate, not an ANN index, a standalone production SDK or an LLM training system.
+This repository contains the exact Rust implementations used in the December 2026 VQ-Bench experiment, an integration tool, the original experimental notebook and all 54 aggregate result records. It is a research release candidate, not an ANN index, production SDK or LLM training system. A separate experimental standalone Rust crate is included; the published results apply only to the unchanged VQ-Bench adapters.
 
 ## Results
 
@@ -42,6 +42,15 @@ python3 scripts/run_benchmark.py yahoo
 ```
 
 The runner uses full datasets, one thread, streamed storage, and fresh encoding; run ImageNet and ArXiv separately with the same command. For Kaggle use the [original notebook](benchmarks/notebooks/RIQ-VQBench-Frontier-v5-TOP3.ipynb). The notebook's final archive stage can require substantial disk space. Save JSON and raw captures separately before archiving.
+
+## Standalone API (experimental, not benchmarked)
+
+```sh
+cargo test --locked
+cargo run --locked --example quickstart
+```
+
+See [the standalone API and format](docs/STANDALONE.md) and [release gates](docs/RELEASE_GATES.md). The root crate does not compile the historical adapters; the separate pinned VQ-Bench integration does. Native validation and fresh benchmark runs are pending.
 
 ## Documentation
 
