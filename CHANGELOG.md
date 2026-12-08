@@ -4,6 +4,7 @@
 
 - Add an experimental dependency-free standalone Rust crate, checked unit-vector API, versioned model envelope and contract tests.
 - Preserve the exact benchmarked adapters and historical results.
+- Add hash-gated runner, synthetic measurement harness, VQBR analysis and prospective statistical protocol.
 - Add release gates and cross-platform CI; standalone performance and native execution are not yet verified.
 
 

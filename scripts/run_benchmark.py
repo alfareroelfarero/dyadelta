@@ -88,6 +88,10 @@ def main():
     ds=d["datasets"][0]
     if (ds["dataset"],ds["dim"],ds["n_base"])!=SPECS[args.dataset] or ds["n_eval"]!=1000 or ds["n_candidates"]!=100:
         raise RuntimeError("Unexpected dataset metadata")
+    from paired_stats import read_capture
+    capture=read_capture(raw)
+    if capture["seed"]!=args.seed or capture["dataset"]!=ds["dataset"] or capture["threads"]!=1 or set(capture["methods"])!={m["label"] for m in ds["methods"]}:
+        raise RuntimeError("Raw capture metadata mismatch")
     if sha(data)!=args.formatted_sha256:
         raise RuntimeError("Dataset changed during experiment")
     (dest / "complete.json").write_text(json.dumps({"result_sha256": sha(result), "raw_sha256": sha(raw)}, indent=2))

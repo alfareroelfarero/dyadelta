@@ -13,7 +13,7 @@ Reference snapshot: e08a09c98e982c061c376d0d387b0acff087803b. Historical adapter
 | 07 performance | prepared query, direct packed score and synthetic harness | repeated hardware-controlled measurements |
 | 08 fitting | stable chart, early convergence exit | quality/time ablation on independent datasets |
 | 09 reproducibility | pinned adapter, notebook and hash-gated runner | dataset hashes and complete run logs |
-| 10 inference | prespecified comparison procedure | current raw captures and multi-seed confidence intervals |
+| 10 inference | paired raw reader/bootstrap and prospective protocol | current raw captures and multi-seed confidence intervals |
 | 11 supply chain | no standalone dependencies, locked source and rights checklist | CI, upstream dependency and rights review |
 | 12 release | documentation and release candidate | all publication gates, no unsupported claims |
 

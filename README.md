@@ -61,6 +61,7 @@ See [the standalone API and format](docs/STANDALONE.md) and [release gates](docs
 - [All 54 measurements](benchmarks/summary.csv)
 - [Upstream integration](docs/INTEGRATION.md)
 - [Performance evaluation](docs/PERFORMANCE.md)
+- [Statistical protocol](docs/STATISTICS.md)
 - [Third-party rights and release restrictions](docs/THIRD_PARTY.md)
 
 ## Citation and license
