@@ -1,9 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this software, cite this repository and its exact revision."
-title: Dyadelta
+message: "Cite this software and the exact Git revision used."
+title: "Dyadelta: Relational Tangent-Space Vector Quantization"
 type: software
 authors:
-  - name: Dyadelta contributors
-version: 0.1.0rc1
+  - family-names: Labadin
+    given-names: Igor
+version: 0.1.0-rc.2
 license: Apache-2.0
-repository-code: https://github.com/alfareroelfarero/dyadelta
+repository-code: "https://github.com/alfareroelfarero/dyadelta"

@@ -1,8 +1,10 @@
 # Changelog
 
-## 0.1.0rc1 (unreleased)
+## 0.1.0-rc.2 (2026-12-08)
 
-- Independent integrated dyadic-delta research core and public API aliases.
-- Offline demonstrations, selected numerical contracts and package checks.
-- Harden dependency resolution, secret scanning and distribution membership.
-- No production security, secure erasure or general performance claim.
+- Replace the active tree with the focused tangent-space vector quantization research implementation.
+- Preserve the exact baseline and Next benchmark source bytes.
+- Include all three aggregate results, 54 records, and original notebook.
+- Add verification, reproduction instructions and upstream integration tooling.
+
+Release candidate only: standalone API, independent replication, full per-query evidence and CI validation are not yet established. Previous repository history is retained.

@@ -1,0 +1,87 @@
+{
+  "datasets": [
+    "imagenet"
+  ],
+  "seed": 1,
+  "n_fit": 25000,
+  "n_reconstruct": 10000,
+  "n_eval": 1000,
+  "k": [
+    1,
+    10,
+    100
+  ],
+  "temp": [
+    0.05,
+    0.2,
+    1
+  ],
+  "methods": [
+    {
+      "name": "eden_mse",
+      "b": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "eden_prod",
+      "b": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "turboquant_mse",
+      "b": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "turboquant_prod",
+      "b": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "e_rabitq",
+      "b": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "rabitq"
+    },
+    {
+      "name": "riq_tangent",
+      "b": [
+        2,
+        4
+      ],
+      "sweeps": 0,
+      "unit": true
+    },
+    {
+      "name": "riq_tangent",
+      "b": 4,
+      "sweeps": 2,
+      "unit": true
+    },
+    {
+      "name": "riq_tangent_next",
+      "b": [
+        2,
+        4
+      ],
+      "sweeps": 0,
+      "unit": true,
+      "debias": [
+        false,
+        true
+      ]
+    }
+  ]
+}

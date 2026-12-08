@@ -1,9 +1,8 @@
 ## Change
-
-## Test evidence
-
-## Security, licensing and scientific assumptions
-
-- [ ] No private data, secrets, or unauthorized assets included.
-- [ ] Tests and lint run.
-- [ ] Claims match evidence.
+## Mathematical / behavioral impact
+## Tests and exact reproduction commands
+## Benchmark protocol, results and limitations
+## Checklist
+- [ ] No changes to historical evidence
+- [ ] Negative results reported
+- [ ] Source and dependency provenance recorded

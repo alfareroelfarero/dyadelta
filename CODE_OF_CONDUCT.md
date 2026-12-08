@@ -1,7 +1,3 @@
 # Code of conduct
 
-Treat other participants respectfully. Critique methods and evidence, not people.
-Harassment, threats, discrimination, doxxing and disclosure of private information
-are unacceptable. Maintainers may moderate or remove abusive content.
-Report violations privately to the maintainers. Do not post confidential reports
-in public issues.
+Discuss scientific and engineering claims on their merits. Be respectful, provide reproducible evidence, welcome negative results, and avoid harassment or disclosure of private data. Repository maintainers may moderate abusive or off-topic interactions.

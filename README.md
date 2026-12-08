@@ -1,114 +1,56 @@
 # Dyadelta
 
-**Adaptive Dyadic-Delta Memory**
+**Relational tangent-space vector quantization for compact similarity search.**
 
-A research prototype combining progressive dyadic coordinate cells, local
-redistribution of bit precision, and a retained-delta associative predictor
-under a fixed persistent-state payload budget.
+Dyadelta is a research implementation of a lossy vector quantizer for normalized embeddings. It encodes an embedding relative to one of four learned unit anchors, quantizes its tangent direction, and stores an adaptive angular index. Similarity can be evaluated directly on packed codes.
 
-Dyadelta separates exact resident record lookup, bounded-score geometric
-retrieval, and uncertified predictions. It runs locally on CPU without an API
-key, external model, or downloaded dataset.
+This repository contains the exact Rust implementations used in the December 2026 VQ-Bench experiment, an integration tool, the original experimental notebook and all 54 aggregate result records. It is an integration-first research release candidate, not an ANN index, a standalone production SDK or an LLM training system.
 
-## Quick start
+## Results
 
-Python 3.11 or 3.12; install a compatible CPU PyTorch build first.
+Fixed configuration: **RIQ Tangent Next**, no refinement, no debias, unit-vector mode. Best baseline Recall and fastest baseline median latency are separate extrema among the tested EDEN, E-RaBitQ and TurboQuant configurations at the same nominal bit budget.
 
-```bash
-git clone https://github.com/alfareroelfarero/dyadelta.git
-cd dyadelta
-python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -c constraints/security.txt --upgrade pip setuptools wheel filelock
-python -m pip install -c constraints/security.txt --index-url https://download.pytorch.org/whl/cpu "torch==2.15.0+cpu"
-python -m pip install -c constraints/security.txt .
-dyadelta hybrid-demo
+| Dataset | b | Dyadelta Recall@10 | Best baseline Recall@10 | Dyadelta bits/dim | Baseline bits/dim* | Dyadelta p50 µs | Fastest baseline p50 µs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| yahoo | 2 | 80.80% | 80.85% | 2.02102 | 2.16690 | 126.44 | 219.63 |
+| yahoo | 4 | 94.07% | 94.30% | 4.02103 | 4.16690 | 116.14 | 236.49 |
+| imagenet | 2 | 76.93% | 67.66% | 2.01573 | 2.12513 | 251.88 | 307.77 |
+| imagenet | 4 | 89.13% | 89.35% | 4.01573 | 4.12513 | 165.88 | 328.52 |
+| arxiv | 2 | 86.99% | 76.93% | 2.01051 | 2.08345 | 242.69 | 462.34 |
+| arxiv | 4 | 95.70% | 92.80% | 4.01051 | 4.08345 | 241.90 | 517.96 |
+
+\* Minimum actual serialized bits/dimension among those baselines. All model bytes are included by the harness. Latency is candidate scoring for 100 preselected candidates, not end-to-end ANN retrieval.
+
+- 3 datasets, 3,303,115 base vectors, 1,000 evaluation queries per dataset/configuration.
+- Higher observed Recall@10 than the best variant of each baseline family in 15/18 family comparisons; all six settings use fewer serialized bits and have lower median scoring latency than the fastest tested baseline.
+- Best observed two-bit gain over the nearest baseline: +10.06 percentage points on ArXiv.
+- These are single-seed measurements, not statistically established superiority, not an official leaderboard result. ImageNet reconstruction error and several tail-latency comparisons are unfavorable.
+
+## Reproduce
+
+Requirements: Linux, Git, Python 3, Rust/Cargo, a C/C++ toolchain, pkg-config, HDF5 development libraries and internet access. On Ubuntu: `sudo apt-get install build-essential git curl pkg-config libhdf5-dev cmake clang`.
+
+```sh
+python3 scripts/verify_results.py
+python3 scripts/prepare_vqb.py --checkout .work/vq-bench
+cd .work/vq-bench
+cargo test --release --locked riq_tangent
+cargo build --release --locked
+./target/release/vqb show quantizers
+cd ../..
+python3 scripts/run_benchmark.py yahoo
 ```
 
-On macOS, install `torch==2.15.0` from PyPI instead of the CPU wheel index.
-macOS is not part of the CI matrix. Security constraints are not a full lockfile.
-No environment variables are required. The package is a library, not a server.
-The installed CLI prints deterministic JSON and exits nonzero on failure.
+The runner uses full datasets, one thread, streamed storage, and fresh encoding; run ImageNet and ArXiv separately with the same command. For Kaggle use the [original notebook](benchmarks/notebooks/RIQ-VQBench-Frontier-v5-TOP3.ipynb). The notebook's final archive stage can require substantial disk space. Save JSON and raw captures separately before archiving.
 
-## API
+## Documentation
 
-```python
-from dyadelta import DyadeltaConfig, DyadeltaMemory
+- [Mathematical formulation and code format](docs/METHOD.md)
+- [Experimental protocol and limitations](docs/EVALUATION.md)
+- [Reproduction and evidence status](docs/REPRODUCIBILITY.md)
+- [All 54 measurements](benchmarks/summary.csv)
+- [Upstream integration](docs/INTEGRATION.md)
 
-memory = DyadeltaMemory(DyadeltaConfig(
-    dimension=8, value_dim=2, capacity=16, budget=2048
-))
-key = [1, 0, 0, 0, 0, 0, 0, 0]
-memory.write(17, key, [3, 4])
-result = memory.read(key)
-assert result is not None and result.certified
-assert memory.read_id(17).tolist() == [3, 4]
-print(memory.state_bytes)
-```
+## Citation and license
 
-Default reads abstain when no resident key is a strict winner under the score
-bounds. Explicit `fallback="approximate"` or `fallback="delta"` opts into an
-uncertified answer. Delta predictions have no resident ID or freshness guarantee.
-
-The geometric arena retains two fixed bit planes per coordinate, plus optional
-refinement planes. A new write may transfer a refinement plane from a donor
-when the uncertainty proxy improves and a local conflict guard passes.
-The matrix implements the retained delta rule.
-
-| Component | Role |
-|---|---|
-| DyadeltaMemory | Integrated numeric memory (alias of HybridMemory) |
-| GeometricMemory | Progressive addresses, local precision transfer, score bounds |
-| DirectAssociativeMemory | Retained-delta tensor operator |
-| LearnedControllerMemoryAdapter | Trainable numeric control |
-| HFMemoryBoundary | Optional explicit-state integration |
-
-## Mathematics and evidence
-
-Read [integrated-core specification](docs/INTEGRATED_CORE_MILESTONE.md) and
-[geometric contract](docs/GEOMETRIC_CORE.md).
-
-```bash
-python benchmarks/hybrid_core_smoke.py
-```
-
-This offline synthetic check compares adaptive and non-adaptive modes under
-equal numeric payload budgets. It does not establish a general retrieval,
-latency, or language-model advantage. Historical experiments of other codecs
-are not evidence for this exact hybrid.
-
-## Security and limitations
-
-This is a research release candidate, not a production security boundary.
-Only persistent numeric payloads count towards the budget; runtime objects,
-scratch space, external models and allocator overhead do not. Score bounds use
-FP64 slack, not formally verified directed rounding. No exact arbitrary recall,
-secure deletion, multi-tenant isolation, hybrid persistence, concurrent writes,
-or GPU acceleration is claimed. Evicted records may leave traces in the matrix.
-
-The direct-state checkpoint API is for trusted inputs only. See [SECURITY.md](SECURITY.md).
-Do not pass hostile input or user-controlled configuration to this prototype.
-
-## Develop
-
-```bash
-python -m pip install -c constraints/security.txt -e ".[dev,hf]" build twine pip-audit
-ruff check src tests benchmarks scripts
-python -m pytest -q
-dyadelta demo
-dyadelta hybrid-demo
-python -m build
-python -m twine check dist/*
-python scripts/check_distribution.py
-python -m pip check
-python scripts/dependency_audit.py
-```
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [NOTICE](NOTICE).
-
-## License
-
-Apache License 2.0. See [LICENSE](LICENSE). Release requires confirmation of
-rights for the transferred code. Third-party dependencies retain
-their licenses. No package is published to PyPI by this repository.
+See [CITATION.cff](CITATION.cff) for software citation; cite the exact commit used. No DOI or peer-reviewed paper is claimed at this stage. Apache-2.0; see [LICENSE](LICENSE), [NOTICE](NOTICE), and the upstream MIT license in [LICENSES](LICENSES/VQ-Bench-MIT.txt).

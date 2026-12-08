@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "repository": "https://github.com/pinecone-io/vq-bench",
+    "commit": "10250332708c4b09fad60feb7301486ea4c3d786"
+  },
+  "source_blobs": {
+    "baseline": "c7126ac5d6f941c312057c5ed087d6a50f76ac2d",
+    "next": "30ca1959c79f9363806bca128d0b995c31b2e55d"
+  },
+  "source_sha256": {
+    "baseline": "8e60d167cc91adb95939fa678daeb885712b2b06020cf2438eaa1bee410a7954",
+    "next": "fd681966bd050c3ae41ca362dac9e3132b0e5edd19bf691ef2a59d05ffb3f199"
+  },
+  "notebook": "benchmarks/notebooks/RIQ-VQBench-Frontier-v5-TOP3.ipynb",
+  "results_origin": "Three user-supplied VQ-Bench aggregate JSON outputs, 2026-12-08; no raw captures or run logs included yet.",
+  "seed": 1,
+  "threads": 1,
+  "stream": true,
+  "fit": 25000,
+  "eval": 1000,
+  "reconstruct": 10000,
+  "candidates": 100,
+  "configurations": 54,
+  "raw_captures": "not deposited",
+  "dataset_hashes": "not yet deposited for this run",
+  "hardware": "x86_64 Linux, 4 cores reported; exact CPU and compiler logs pending",
+  "primary": "riq_tangent_next, sweeps=0, debias=false, unit=true"
+}

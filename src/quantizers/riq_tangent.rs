@@ -1,0 +1,243 @@
+//! RIQ tangent packing port for the pinned VQ-bench Quantizer interface.
+//! Scalar reference adapter; not the AVX-512 Ring reader.
+use anyhow::{ensure, Result};
+use ndarray::{Array2, ArrayView2};
+use std::f64::consts::PI;
+use super::catalog::{get, get_or};
+use crate::{Params, Quantizer};
+
+const L2: [f32;4] = [-1.5104176,-0.45278004,0.45278004,1.5104176];
+const L4: [f32;16] = [-2.7311945,-2.067441,-1.6164382,-1.2547154,
+    -0.9410289,-0.6557474,-0.38741016,-0.128177,
+     0.128177,0.38741016,0.6557474,0.9410289,
+     1.2547154,1.6164382,2.067441,2.7311945];
+
+pub struct RiqTangent { d: usize, bits: usize, sweeps: usize, seed: u64, unit: bool }
+struct Model { anchors: Vec<Vec<f64>>, levels: Vec<f64>, grids: Vec<Vec<f64>> }
+
+fn dot(a: &[f64], b: &[f64]) -> f64 { a.iter().zip(b).map(|(x,y)|x*y).sum() }
+fn length(a: &[f64]) -> f64 { dot(a,a).sqrt() }
+fn normalize(a: &mut [f64]) -> f64 {
+    let n=length(a);
+    if n>0.0 { for x in a { *x/=n; } }
+    n
+}
+fn house(a: &[f64], c: &[f64]) -> Vec<f64> {
+    let mut v=c.to_vec(); v[0]-=1.0;
+    let ss=dot(&v,&v);
+    if ss<=1e-28 {return a.to_vec();}
+    let k=2.0*dot(a,&v)/ss;
+    a.iter().zip(v).map(|(x,y)|x-k*y).collect()
+}
+fn group(x: &[f64], anchors: &[Vec<f64>]) -> usize {
+    let mut best=0; let mut score=dot(x,&anchors[0]);
+    for g in 1..4 { let t=dot(x,&anchors[g]); if t>score {best=g; score=t;} }
+    best
+}
+fn uniform(a: f64,b: f64,n: usize) -> impl Iterator<Item=f64> {
+    (0..n).map(move |i| a+(b-a)*i as f64/(n-1) as f64)
+}
+fn grid(a: f64,b: f64) -> Vec<f64> {
+    let mut t: Vec<_>=uniform(0.0,PI,16).chain(uniform(a,b,240)).collect();
+    t.sort_by(f64::total_cmp); t
+}
+fn quantile(x: &[f64], p: f64) -> f64 {
+    let i=p*(x.len()-1) as f64; let lo=i.floor() as usize; let hi=i.ceil() as usize;
+    x[lo]+(x[hi]-x[lo])*(i-lo as f64)
+}
+fn next_seed(s: &mut u64) -> u64 {
+    *s=s.wrapping_add(0x9e3779b97f4a7c15);
+    let mut z=*s; z=(z^(z>>30)).wrapping_mul(0xbf58476d1ce4e5b9);
+    z=(z^(z>>27)).wrapping_mul(0x94d049bb133111eb); z^(z>>31)
+}
+fn put_f32(dst: &mut Vec<u8>, x: f64) {dst.extend_from_slice(&(x as f32).to_le_bytes());}
+
+impl RiqTangent {
+    fn width(&self) -> usize { self.d*self.bits/8 }
+    fn code_bytes(&self) -> usize {self.width()+1+if self.unit {0} else {4}}
+    fn unit_vector(&self, x: impl Iterator<Item=f32>) -> (Vec<f64>,f64) {
+        let mut v:Vec<_>=x.map(f64::from).collect();
+        assert_eq!(v.len(),self.d);
+        assert!(v.iter().all(|v|v.is_finite()),"nonfinite vector");
+        let n=normalize(&mut v);
+        if self.unit { assert!((n-1.0).abs()<=1e-4,"unit=true requires unit base vectors"); }
+        (v,n)
+    }
+    fn levels(&self) -> Vec<f64> {
+        (if self.bits==2 {&L2[..]} else {&L4[..]}).iter().map(|&x|x as f64).collect()
+    }
+    fn components(&self,x:&[f64],c:&[f64],l:&[f64]) -> (f64,f64,Vec<usize>) {
+        let a=dot(x,c).clamp(-1.0,1.0);
+        let h=house(x,c); let mut y=h[1..].to_vec();
+        let r=normalize(&mut y);
+        let scale=((self.d-1) as f64).sqrt();
+        let mut z:Vec<usize>=y.iter().map(|&u| {
+            let v=u*scale;
+            l.windows(2).take_while(|w| v >= (w[0]+w[1])*0.5).count()
+        }).collect();
+        let mut s:f64=z.iter().map(|&k|l[k]*l[k]).sum();
+        let mut p:f64=y.iter().zip(&z).map(|(&u,&k)|u*l[k]).sum();
+        for _ in 0..self.sweeps {
+            for j in 0..z.len() {
+                let old=l[z[j]];
+                let mut best=z[j]; let mut obj=p/s.sqrt();
+                let mut bp=p; let mut bs=s;
+                for (k,&v) in l.iter().enumerate() {
+                    let np=p+y[j]*(v-old);
+                    let ns=(s+v*v-old*old).max(1e-30);
+                    let value=np/ns.sqrt();
+                    if value>obj+1e-13 {best=k;obj=value;bp=np;bs=ns;}
+                }
+                z[j]=best;p=bp;s=bs;
+            }
+        }
+        let v:Vec<_>=z.iter().map(|&k|l[k]).collect();
+        let beta=r*dot(&y,&v)/length(&v);
+        (a,beta,z)
+    }
+    fn target(a:f64,b:f64)->f64 {
+        if b>=0.0 {b.atan2(a).clamp(0.0,PI)} else if a>=0.0 {0.0} else {PI}
+    }
+    fn angle(a:f64,b:f64,t:&[f64])->usize {
+        let th=Self::target(a,b);
+        let hi=t.partition_point(|&v|v<th).min(t.len()-1);
+        let lo=hi.saturating_sub(1);
+        let f=|i:usize| a*t[i].cos()+b*t[i].sin();
+        if f(lo)>=f(hi) {lo} else {hi}
+    }
+    fn parse(&self,bytes:&[u8])->Model {
+        assert_eq!(bytes.len(),4*(4*self.d+(1usize<<self.bits)+8));
+        let v:Vec<f64>=bytes.chunks_exact(4).map(|b| f32::from_le_bytes(b.try_into().unwrap()) as f64).collect();
+        let mut anchors:Vec<_>=v[..4*self.d].chunks_exact(self.d).map(|s|s.to_vec()).collect();
+        for c in &mut anchors {assert!(normalize(c)>0.0);}
+        let start=4*self.d; let end=start+(1usize<<self.bits);
+        let levels=v[start..end].to_vec();
+        let grids=v[end..].chunks_exact(2).map(|b|grid(b[0].clamp(0.0,PI),b[1].clamp(0.0,PI))).collect();
+        Model {anchors,levels,grids}
+    }
+    fn decode_parts(&self,m:&Model,code:&[u8])->(usize,f64,f64,Vec<f64>) {
+        assert_eq!(code.len(),self.code_bytes());
+        let mask=(1usize<<self.bits)-1;
+        let pos=(self.d-1)*self.bits;
+        let g=(code[pos/8] as usize>>(pos%8))&3;
+        let mut v:Vec<_>=(0..self.d-1).map(|j|{
+            let p=j*self.bits; m.levels[(code[p/8] as usize>>(p%8))&mask]
+        }).collect();
+        normalize(&mut v);
+        let theta=m.grids[g][code[self.width()] as usize];
+        let n=if self.unit {1.0} else {
+            f32::from_le_bytes(code[self.width()+1..].try_into().unwrap()) as f64
+        };
+        (g,n*theta.cos(),n*theta.sin(),v)
+    }
+}
+impl Quantizer for RiqTangent {
+    fn name()->&'static str {"riq_tangent"}
+    fn display_name()->&'static str {"RIQ Tangent"}
+    fn describe()->&'static str {"4 anchors -> tangent packing -> monotone refinement -> group angle"}
+    fn params()->&'static [&'static str] { &["b","sweeps","unit"] }
+    fn build(p:&Params,seed:u64,dim:usize)->Result<Self> {
+        let bits:usize=get(p,"b")?; let sweeps:usize=get_or(p,"sweeps",0)?;
+        let unit:bool=get_or(p,"unit",false)?;
+        ensure!(dim>=8 && dim%8==0,"dimension must be a positive multiple of 8");
+        ensure!(bits==2 || bits==4,"b must be 2 or 4");
+        ensure!(sweeps<=2,"sweeps must be 0, 1 or 2");
+        Ok(Self{d:dim,bits,sweeps,seed,unit})
+    }
+    fn fit(&self,vectors:ArrayView2<f32>,_queries:Option<ArrayView2<f32>>)->Vec<u8> {
+        assert_eq!(vectors.ncols(),self.d); assert!(vectors.nrows()>=4);
+        let x:Vec<Vec<f64>>=vectors.rows().into_iter().map(|r|self.unit_vector(r.iter().copied()).0).collect();
+        let mut rng=self.seed.wrapping_add(222);
+        let mut indices=Vec::new();
+        while indices.len()<4 {let i=(next_seed(&mut rng)%(x.len() as u64)) as usize;if !indices.contains(&i){indices.push(i);}}
+        let mut c:Vec<_>=indices.iter().map(|&i|x[i].clone()).collect();
+        for a in &mut c {if length(a)==0.0 {a[0]=1.0;}}
+        for _ in 0..24 {
+            let mut s=vec![vec![0.0;self.d];4];
+            for v in &x {let g=group(v,&c);for j in 0..self.d {s[g][j]+=v[j];}}
+            for g in 0..4 {if normalize(&mut s[g])>0.0 {c[g]=s[g].clone();}}
+        }
+        // Calibrate using exactly the persisted FP32 geometry.
+        let mut model=Vec::new();
+        for a in &mut c {for z in a.iter_mut(){*z=(*z as f32) as f64;put_f32(&mut model,*z);}normalize(a);}
+        let l=self.levels(); for &z in &l {put_f32(&mut model,z);}
+        let mut theta=vec![Vec::<f64>::new();4];
+        for v in &x {
+            let g=group(v,&c);let (a,b,_)=self.components(v,&c[g],&l);
+            theta[g].push(Self::target(a,b));
+        }
+        for t in &mut theta {
+            t.sort_by(f64::total_cmp);
+            let (lo,hi)=if t.len()>5 {((quantile(t,0.005)-0.025).max(0.0),(quantile(t,0.995)+0.025).min(PI))}else{(0.0,PI)};
+            put_f32(&mut model,lo);put_f32(&mut model,hi);
+        }
+        model
+    }
+    fn encode(&self,model:&[u8],vectors:ArrayView2<f32>)->Vec<Vec<u8>> {
+        let m=self.parse(model);
+        vectors.rows().into_iter().map(|r|{
+            let (x,n)=self.unit_vector(r.iter().copied());let g=group(&x,&m.anchors);
+            let (a,b,z)=self.components(&x,&m.anchors[g],&m.levels);
+            let mut code=vec![0u8;self.width()+1];
+            for (j,&k) in z.iter().enumerate(){let p=j*self.bits;code[p/8]|=(k as u8)<<(p%8);}
+            let p=(self.d-1)*self.bits;code[p/8]|=(g as u8)<<(p%8);
+            code[self.width()]=Self::angle(a,b,&m.grids[g]) as u8;
+            if !self.unit{put_f32(&mut code,n);}
+            code
+        }).collect()
+    }
+    fn reconstruct(&self,model:&[u8],codes:&[&[u8]])->Array2<f32> {
+        let m=self.parse(model);let mut out=Array2::zeros((codes.len(),self.d));
+        for (i,code) in codes.iter().enumerate(){
+            let (g,a,r,v)=self.decode_parts(&m,code);
+            let mut h=Vec::with_capacity(self.d);h.push(0.0);h.extend(v);
+            let u=house(&h,&m.anchors[g]);
+            for j in 0..self.d{out[[i,j]]=(a*m.anchors[g][j]+r*u[j]) as f32;}
+        }
+        out
+    }
+    fn score(&self,model:&[u8],queries:ArrayView2<f32>,codes:&[&[u8]])->Array2<f32> {
+        let m=self.parse(model);assert_eq!(queries.ncols(),self.d);
+        let prep:Vec<_>=queries.rows().into_iter().map(|row|{
+            let q:Vec<_>=row.iter().copied().map(f64::from).collect();
+            m.anchors.iter().map(|c|(dot(&q,c),house(&q,c))).collect::<Vec<_>>()
+        }).collect();
+        let mut out=Array2::zeros((queries.nrows(),codes.len()));
+        for (i,code) in codes.iter().enumerate(){
+            let (g,a,r,v)=self.decode_parts(&m,code);
+            for (j,q) in prep.iter().enumerate(){out[[j,i]]=(a*q[g].0+r*dot(&q[g].1[1..],&v)) as f32;}
+        }
+        out
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+    #[test]
+    fn riq_tangent_contract() {
+        let x=Array2::from_shape_fn((32,64),|(i,j)|((i*71+j*13) as f32).sin());
+        for b in [2,4] {for sweeps in [0,1,2] {
+            let params:Params=[("b".to_string(),json!(b)),("sweeps".to_string(),json!(sweeps))].into_iter().collect();
+            let c=RiqTangent::build(&params,42,64).unwrap();
+            let m=c.fit(x.view(),None);assert_eq!(m,c.fit(x.view(),None));
+            let codes=c.encode(&m,x.view());assert!(codes.iter().all(|r|r.len()==64*b/8+5));
+            let refs:Vec<_>=codes.iter().map(Vec::as_slice).collect();
+            let y=c.reconstruct(&m,&refs);let s=c.score(&m,x.view(),&refs);
+            let expected=x.dot(&y.t());
+            for (a,b) in s.iter().zip(expected.iter()){assert!((a-b).abs()<2e-5);}
+        }}
+    }
+    #[test]
+    fn riq_tangent_unit_budget() {
+        let x=Array2::from_shape_fn((8,384),|(i,j)|if j==i {1.0} else {0.0});
+        let p:Params=[("b".to_string(),json!(2)),("unit".to_string(),json!(true))].into_iter().collect();
+        let c=RiqTangent::build(&p,1,384).unwrap();
+        let m=c.fit(x.view(),None);let z=c.encode(&m,x.view());
+        assert_eq!(m.len(),4*(4*384+4+8));assert!(z.iter().all(|r|r.len()==97));
+        let refs:Vec<_>=z.iter().map(Vec::as_slice).collect();
+        let y=c.reconstruct(&m,&refs);
+        for r in y.rows(){assert!((r.dot(&r)-1.0).abs()<1e-5);}
+    }
+}

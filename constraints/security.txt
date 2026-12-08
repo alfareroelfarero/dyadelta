@@ -1,3 +1,0 @@
-# Security floor snapshot, not a complete lockfile.
-filelock==4.3.3
-setuptools==84.2.1

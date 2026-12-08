@@ -1,85 +1,20 @@
-name: ci
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-  workflow_dispatch:
+name: Research integrity
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
-concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-env:
-  PIP_CONSTRAINT: ${{ github.workspace }}/constraints/security.txt
-  PIP_BUILD_CONSTRAINT: ${{ github.workspace }}/constraints/security.txt
-  PIP_DISABLE_PIP_VERSION_CHECK: '1'
 jobs:
-  test:
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {os: ubuntu-latest, python: '3.11'}
-          - {os: ubuntu-latest, python: '3.12'}
-          - {os: windows-latest, python: '3.12'}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: ${{ matrix.python }}
-      - run: python -m pip install --upgrade pip setuptools wheel filelock
-      - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.15.0+cpu"
-      - run: python -m pip install -e ".[dev,hf]" pip-audit
-      - run: python -m pip check
-      - run: python scripts/dependency_audit.py
-      - run: ruff check src tests benchmarks scripts
-      - run: python -m pytest -q
-      - run: dyadelta demo
-      - run: dyadelta hybrid-demo
-      - run: python benchmarks/hybrid_core_smoke.py
-  package:
-    runs-on: ubuntu-latest
+  verify:
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: '3.12'
-      - run: python -m pip install --upgrade pip setuptools wheel filelock
-      - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.15.0+cpu"
-      - run: python -m pip install build twine pip-audit
-      - run: python -m build --no-isolation
-      - run: python -m twine check dist/*
-      - run: python scripts/check_distribution.py
-      - run: |
-          python -m pip install dist/*.whl
-          python -m pip check
-          python scripts/dependency_audit.py
-          cd "$RUNNER_TEMP"
-          python -I -m dyadelta hybrid-demo
-          python -I -m dyadelta demo
-  secrets:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: '3.12'
-      - name: Scan secrets
-        env:
-          GOTOOLCHAIN: auto
-        run: |
-          go install github.com/zricethezav/gitleaks/v8@83d9cd684c87d95d656c1458ef04895a7f1cbd8e
-          "$(go env GOPATH)/bin/gitleaks" git --redact=100 --log-opts="--all" .
-          "$(go env GOPATH)/bin/gitleaks" dir --redact=100 .
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 scripts/verify_results.py
+      - run: python3 -m compileall -q scripts
+      - run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libhdf5-dev cmake clang
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: python3 scripts/prepare_vqb.py
+      - run: cargo test --release --locked riq_tangent
+        working-directory: .work/vq-bench
+      - run: cargo build --release --locked
+        working-directory: .work/vq-bench
+      - run: .work/vq-bench/target/release/vqb show quantizers

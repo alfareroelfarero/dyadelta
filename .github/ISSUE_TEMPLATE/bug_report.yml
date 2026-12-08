@@ -1,10 +1,15 @@
-name: Bug report
-description: Report a reproducible defect
+name: Reproducible bug
+description: Report a defect with a minimal reproducer
 body:
   - type: textarea
-    id: reproduction
+    id: repro
     attributes:
-      label: Minimal reproduction
-      description: Include Python, PyTorch, OS, expected and actual behavior. Never include secrets or private data.
+      label: Reproduction steps, inputs and revision
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Expected and actual behavior
     validations:
       required: true
