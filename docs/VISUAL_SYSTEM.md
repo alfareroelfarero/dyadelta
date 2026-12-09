@@ -1,13 +1,13 @@
 # Dyadelta / GitHub-native research design
 
-The README uses GitHub Primer's official default light and dark base-color primitives exclusively. The previous Æ material palette is intentionally retired for GitHub documentation; the author’s research exhibit retains its own independent design.
+The scientific SVG figures use GitHub Primer's official default light and dark base-color primitives exclusively. The approved hero artwork uses the same neutral-and-blue visual language, with continuous raster shading rather than literal token-only pixels. The previous Æ material palette is intentionally retired for GitHub documentation; the author’s research exhibit retains its own independent design.
 
 ## Source and verification
 
 - [Official dark primitives](https://github.com/primer/primitives/blob/main/src/tokens/base/color/dark/dark.json5), blob `dd303b747fabebe07cf95700b8c6dbc2332ea793`.
 - [Official light primitives](https://github.com/primer/primitives/blob/main/src/tokens/base/color/light/light.json5), blob `068de90c6a65e1173c1244d4b81533445fbc2b39`.
 
-Every six-digit color literal in each SVG was checked against the corresponding upstream theme source. Blue is the single identity accent. Neutral colors and shape distinctions encode secondary series; no custom hues, gradients, external fonts or external images. GitHub-compatible `picture` tags use preferred color scheme; manual theme overrides and high-contrast variants are not independently detected.
+Every six-digit color literal in the scientific SVGs was checked against the corresponding upstream theme source. Blue is the single identity accent. Neutral colors and shape distinctions encode secondary series. No external fonts or remote image dependencies are used for the figures. GitHub-compatible `picture` tags use preferred color scheme; manual theme overrides and high-contrast variants are not independently detected.
 
 | Role | Dark | Light |
 | --- | --- | --- |
@@ -26,9 +26,16 @@ Every six-digit color literal in each SVG was checked against the corresponding 
 | green | `#3fb950` | `#1a7f37` |
 | red | `#f85149` | `#cf222e` |
 
+## Approved hero
+
+- [Dark artwork](assets/dyadelta-banner-dark.webp): 1600 × 600, 71,162 B, Git blob `4e4eb55196ea1a8c5cfb63d5d1dd1b07bb14b731`.
+- [Light artwork](assets/dyadelta-banner-light.webp): 1600 × 600, 60,582 B, Git blob `467131a924a4e40bbffb335562f2a234ca88d421`.
+
+The raster images are conceptual, generated artistic illustrations and not scientific measurements. Their hashes were matched to the approved local WebP files. The original hero SVGs are retained for design history; README uses the WebP pair.
+
 ## Editorial system
 
-One 880-unit canvas, 28-unit horizontal margins, 12-unit outer radius, native system font stack, consistent figure numbers, restrained chart axes and direct annotations. The wordmark and faceted object are original conceptual artwork, not experimental data. README contains no wide Markdown tables; full values and commands are in [benchmark details](BENCHMARK_DETAILS.md). Native fenced code remains selectable and copyable.
+An 880-unit scientific figure canvas, 28-unit horizontal margins, 12-unit outer radius, native system font stack, consistent figure numbers, restrained chart axes and direct annotations. The wordmark and faceted object are original conceptual artwork, not experimental data. README contains no wide Markdown tables; full values and commands are in [benchmark details](BENCHMARK_DETAILS.md). Native fenced code remains selectable and copyable.
 
 ## Figure provenance
 

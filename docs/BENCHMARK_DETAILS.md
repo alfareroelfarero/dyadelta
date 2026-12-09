@@ -91,7 +91,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-See the checked-in [example](../examples/quickstart.rs) and [API and format notes](../docs/STANDALONE.md). This standalone interface is unit-mode only and has not inherited the adapter's measurements. Standalone CI passed on revision `17b0924` on Linux, Windows and macOS; the package is not published to crates.io.
+See the checked-in [example](../examples/quickstart.rs) and [API and format notes](../docs/STANDALONE.md). This standalone interface is unit-mode only and has not inherited the adapter's measurements. Standalone CI passed on revision `31b157a` on Linux, Windows and macOS; the package is not published to crates.io.
 
 ## Mathematics and code size
 
@@ -178,11 +178,11 @@ For the original same-protocol comparison, use [historical reproduction instruct
 - [x] Three historical datasets reproduced to the reported Recall@10 precision.
 - [ ] Complete HotpotQA and MS MARCO.
 - [ ] Recover current per-query raw captures and reconcile candidate counts with published baselines.
-- [x] Standalone contracts and Research integrity CI passed on revision `17b0924`.
+- [x] Standalone contracts and Research integrity CI passed on revision `31b157a`.
 - [ ] Run multi-seed paired comparisons and broader independent validation.
 - [ ] Clear copyright, dependency and private-history publication gates; prepare the preprint and upstream contribution.
 
-The current candidate bundle does not contain the original raw captures. COCO, Llama and LAION reveal important limitations relative to product-quantization methods; the Llama low-temperature exp-SOS metric is null in the original reports. The full pinned adapter suite passed in supplied Kaggle logs; Research integrity and Standalone contracts passed on revision `17b0924`; broader validation remains open. There is no claim of production readiness, hardware-wide speedup, or universal algorithmic leadership.
+The current candidate bundle does not contain the original raw captures. COCO, Llama and LAION reveal important limitations relative to product-quantization methods; the Llama low-temperature exp-SOS metric is null in the original reports. The full pinned adapter suite passed in supplied Kaggle logs; Research integrity and Standalone contracts passed on revision `31b157a`; broader validation remains open. There is no claim of production readiness, hardware-wide speedup, or universal algorithmic leadership.
 
 [Release gates](../docs/RELEASE_GATES.md) · [Statistics](../docs/STATISTICS.md) · [Security](../SECURITY.md) · [Rights and third-party code](../docs/THIRD_PARTY.md) · [Changelog](../CHANGELOG.md)
 

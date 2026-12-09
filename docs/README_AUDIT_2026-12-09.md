@@ -20,8 +20,18 @@ Inspected README blobs respectively: `5eef47fd90aa493808915f8d35cf90d8a2e820a0`,
 - Evidence: recomputed 70 archived rows (54 historical + 16 candidate). Confirmed 66.64375% and 85.9325% macro recall, 15/18 family-level historical recall comparisons, 6/6 rate and 6/6 median latency comparisons. Three small losses vs best baseline are retained.
 - Status: both workflow families passed on inspected revision. Standalone contracts runs Rust 1.85 on three OS targets; Research integrity verifies archived evidence and tests/builds the pinned adapter. Correct stale text describing failed CI. Passing tests do not establish benchmark superiority.
 - Typography: existing vector charts use official Primer tokens, native Markdown and consistent chart frames. Full tables are retained in the reference rather than duplicating the visual narrative.
-- Banner: approved raster artwork exists as matching light/dark images; transfer to repository is pending. The existing SVG is retained until both binary assets can be published and linked atomically.
+- Banner: both approved 1600 × 600 WebP artworks are published and linked from the README. Git blob hashes match the approved local files: dark `4e4eb55196ea1a8c5cfb63d5d1dd1b07bb14b731` (71,162 B), light `467131a924a4e40bbffb335562f2a234ca88d421` (60,582 B). Old SVGs remain as design history, not active hero assets.
 - Links: internal paths verified against the inspected repository tree. Live browser rendering and narrow-screen inspection remain open.
+
+## Final editorial pass
+
+- Verified the two workflow families passed on revision `31b157aa01c304932427f6738e86fa6d55f55609`.
+- Kept a single first-screen identity, purpose, live workflow badges and compact navigation.
+- Preserved the exact runnable example under an optional disclosure, with the three-command quick start visible.
+- Put metric summaries before their figures, retained all four scientific illustrations and their accessible alternative text, and separated the uncontrolled published-baseline comparison.
+- Kept numerical tables and extended reproduction commands in the benchmark reference; no benchmark records were changed.
+- The hero is an illustrative raster material study using the Primer neutral/blue visual language; its rendered pixel shades are not an exact discrete Primer-token palette. The scientific SVGs retain the verified literal tokens.
+- Actual browser and mobile visual acceptance is still open; the static source, file paths and banner hashes were verified.
 
 ## Remaining competitive gaps
 
