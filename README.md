@@ -4,16 +4,24 @@
   <img src="docs/assets/dyadelta-hero-light.svg" alt="Dyadelta — relational tangent-space vector quantization. Rust research codec, 2 and 4 nominal bits." width="880">
 </picture>
 
-[Quick start](#quick-start) · [Results](#benchmark-results) · [Method](#how-it-works) · [Reproduce](#reproduce) · [Citation](#citation) · [Research exhibit](https://alfarero-point-atlas.karinafet1995.chatgpt.site/projects/dyadelta/)
-
 # Dyadelta
 
 An experimental vector quantizer for compact embedding storage and direct similarity scoring. Dyadelta learns four spherical anchors, encodes directions in tangent space, and evaluates packed codes without reconstructing the full vector. It is a quantizer, not a complete ANN index.
 
-**2 / 4 nominal bits** · **6,098,929 base vectors** · **8 datasets** · **16 archived runs**
+**2 / 4 nominal bits · 6.10M base vectors · 8 datasets · 16 archived runs**
+
+[![Research integrity](https://github.com/alfareroelfarero/dyadelta/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alfareroelfarero/dyadelta/actions/workflows/ci.yml) [![Standalone contracts](https://github.com/alfareroelfarero/dyadelta/actions/workflows/standalone.yml/badge.svg?branch=main)](https://github.com/alfareroelfarero/dyadelta/actions/workflows/standalone.yml)
+
+[Quick start](#quick-start) · [Results](#benchmark-results) · [Method](#how-it-works) · [Reproduce](#reproduce) · [Citation](#citation) · [Research exhibit](https://alfarero-point-atlas.karinafet1995.chatgpt.site/projects/dyadelta/)
 
 > [!NOTE]
 > Research candidate `0.1.0-rc.3`. The pinned VQ-Bench adapter passed 287 tests (one ignored) in supplied Kaggle logs. The standalone Rust crate is experimental, not published to crates.io. See [validation status](#research-status) and [GitHub Actions](https://github.com/alfareroelfarero/dyadelta/actions).
+
+## Why Dyadelta?
+
+- **Compact codes.** A 768-dimensional unit vector occupies 193 B or 385 B at nominal 2 or 4 bits, before shared overhead.
+- **Direct scoring.** A prepared query scores the packed code without materializing the decoded vector.
+- **Traceable evidence.** Archived configs, aggregate measurements, hashes and source revisions separate matched experiments from exploratory comparisons.
 
 ## Quick start
 
@@ -25,18 +33,28 @@ cd dyadelta
 cargo run --locked --example quickstart
 ```
 
-The core API is fit → encode → prepare query → score. Given compatible unit training vectors and a query:
+The checked-in example trains on eight synthetic unit vectors, serializes and reloads the model, then scores a packed code. No dataset download is needed.
 
 ```rust
 use dyadelta::{Config, Model};
 
-let model = Model::fit(Config::new(8, 2)?, &training, 1)?;
-let code = model.encode(vector)?;
-let query = model.prepare_query(vector)?;
-let score = query.score(&code)?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let rows: Vec<Vec<f32>> = (0..8)
+        .map(|i| (0..8).map(|j| if i == j { 1.0 } else { 0.0 }).collect())
+        .collect();
+    let training: Vec<_> = rows.iter().map(Vec::as_slice).collect();
+
+    let model = Model::fit(Config::new(8, 2)?, &training, 1)?;
+    let model = Model::from_bytes(&model.to_bytes())?;
+    let code = model.encode(&rows[0])?;
+    let score = model.prepare_query(&rows[0])?.score(&code)?;
+
+    println!("{} bytes, score {}", code.len(), score);
+    Ok(())
+}
 ```
 
-This is an API excerpt, not a complete program; `training` is a slice of unit-vector slices, and `vector` is an 8-dimensional unit-vector slice. See the [runnable example](examples/quickstart.rs), [standalone API](docs/STANDALONE.md) and [format contract](docs/METHOD.md). The benchmark adapter's measurements do not apply automatically to the standalone crate.
+[Runnable example](examples/quickstart.rs) · [Standalone API](docs/STANDALONE.md) · [Format contract](docs/METHOD.md). The standalone crate is unit-mode only; the measured adapter's results do not automatically apply to it.
 
 ## Benchmark results
 
@@ -54,6 +72,8 @@ Across eight full VIBE bases, mean Recall@10 is **66.64% at 2 bits** and **85.93
 
 ### Historical matched comparison
 
+**15/18** higher observed recall comparisons · **6/6** lower rate and median scoring latency · **+10.06 pp** largest gain over the best baseline (ArXiv, 2-bit).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/comparison-matched.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/comparison-matched-light.svg">
@@ -66,7 +86,7 @@ Across eight full VIBE bases, mean Recall@10 is **66.64% at 2 bits** and **85.93
   <img src="docs/assets/tradeoffs-matched-light.svg" alt="Storage savings and median scoring factor relative to the strongest tested baseline extrema." width="880">
 </picture>
 
-In this single-seed comparison with EDEN, E-RaBitQ and TurboQuant, Dyadelta has higher observed recall in **15/18** family-level comparisons and lower serialized rate and median scoring latency in **6/6** settings against the corresponding best baseline extrema. The largest recall gain over the best baseline is **+10.06 percentage points** (ArXiv, 2-bit).
+The comparison uses EDEN, E-RaBitQ and TurboQuant variants under one matched historical protocol. Baseline extrema are chosen independently for each metric; 15/18 counts comparisons against each family's best recall variant, not 15 independent runs.
 
 There are also small recall losses, unfavorable reconstruction error on ImageNet, and unfavorable tail latencies. These are descriptive observations, not statistically established superiority. Scoring latency is for 100 candidates, not end-to-end search.
 
@@ -104,7 +124,9 @@ To rerun the measured adapter, use the [pinned candidate reproduction procedure]
 
 **Archived evidence:** 16 aggregate reports; 287 adapter tests passed (one ignored) in supplied Kaggle logs; historical recall reproduced on three datasets to the reported precision.
 
-**Open validation:** standalone native tests and CI, missing per-query raw captures, two remaining datasets, matched candidate counts, multi-seed paired comparisons, and publication clearance. No production readiness, peer review, DOI or upstream acceptance is claimed.
+**Verified CI:** Research integrity and Standalone contracts both passed on [revision `17b0924`](https://github.com/alfareroelfarero/dyadelta/commit/17b0924ce98aaf81a4c3f8aac8d352ab5b900b31). The standalone workflow covers Linux, Windows and macOS with Rust 1.85. The live badges above report newer runs.
+
+**Open validation:** missing per-query raw captures, two remaining datasets, matched candidate counts, multi-seed paired comparisons, direct comparison with current optimized RaBitQ-Library, and publication clearance. No production readiness, peer review, DOI or upstream acceptance is claimed.
 
 [Full limitations and release gates](docs/BENCHMARK_DETAILS.md#research-status-and-limitations) · [Statistics](docs/STATISTICS.md) · [Release gates](docs/RELEASE_GATES.md) · [Actions](https://github.com/alfareroelfarero/dyadelta/actions)
 
@@ -112,7 +134,7 @@ To rerun the measured adapter, use the [pinned candidate reproduction procedure]
 
 [Method](docs/METHOD.md) · [Evaluation](docs/EVALUATION.md) · [Performance](docs/PERFORMANCE.md) · [Standalone API](docs/STANDALONE.md) · [Repository guide](docs/BENCHMARK_DETAILS.md#repository-guide)
 
-[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Visual system](docs/VISUAL_SYSTEM.md)
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Visual system](docs/VISUAL_SYSTEM.md) · [Documentation audit](docs/README_AUDIT_2026-12-09.md)
 
 ## Citation
 
