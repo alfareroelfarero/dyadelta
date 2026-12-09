@@ -1,33 +1,86 @@
 <p align="center">
-  <img src="docs/assets/dyadelta-hero.svg" alt="Dyadelta — relational tangent-space vector quantization" width="100%">
+  <img src="docs/assets/dyadelta-hero.svg" alt="Dyadelta — relational tangent-space vector quantization" width="960">
 </p>
 
-# Dyadelta
+<h1 align="center">Dyadelta</h1>
+<p align="center"><strong>Low-bit vector compression with learned anchors and direct packed similarity scoring.</strong></p>
+<p align="center">
+  <a href="docs/RELEASE_DRAFT.md">Research candidate</a> ·
+  <a href="Cargo.toml">Rust</a> ·
+  <a href="LICENSE">Apache-2.0</a> ·
+  <a href="benchmarks/candidate-2026-12-08/">16 archived runs</a>
+</p>
+<p align="center">
+  <a href="#benchmark-results">Results</a> · <a href="#quick-start">Quick start</a> · <a href="#how-it-works">Method</a> · <a href="#reproduce-the-benchmark">Reproduce</a> · <a href="#citation">Cite</a>
+</p>
 
-**Low-bit vector compression with learned anchors and direct similarity scoring.**
+Dyadelta is an anchor-based lossy vector quantizer for embedding storage and similarity estimation. It encodes vectors in a learned tangent space and scores packed codes directly, without reconstructing the full vector. It is a quantizer, not a complete ANN index.
 
-[![Research status](https://img.shields.io/badge/status-research%20candidate-526b80)](docs/RELEASE_DRAFT.md)
-[![Rust](https://img.shields.io/badge/Rust-implementation-dea584?logo=rust)](Cargo.toml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-3572a5)](LICENSE)
-[![Evidence](https://img.shields.io/badge/evidence-16%20runs-248b76)](benchmarks/candidate-2026-12-08/README.md)
-
-[Quick start](#quick-start) · [Results](#benchmark-results) · [Method](#how-it-works) · [Reproduce](#reproduce-the-benchmark) · [Citation](#citation)
-
-Dyadelta is an anchor-based lossy vector quantizer for embedding storage and similarity estimation. It represents a vector by its direction relative to a learned unit anchor and a compact angular index. The packed representation supports inner-product scoring without materializing a reconstructed vector.
-
-| Nominal precision | Evaluated data | Implementation |
+| Nominal precision | Evaluated base vectors | Evidence |
 |:---:|:---:|:---:|
-| **2 / 4 bits** | **6.10M base vectors** | **Rust** |
-| 8–16× nominal FP32 reduction (before overhead) | 8 full VIBE datasets · 16 runs | CPU benchmark adapter |
+| **2 / 4 bits** | **6,098,929** | **8 datasets · 16 runs** |
+| 8–16× nominal FP32 reduction, before overhead | Full VIBE bases | Archived configs, aggregates and hashes |
 
-> **Research candidate, December 2026.** The pinned VQ-Bench adapter completed a full native test suite (287 passed, one ignored), a release build, and eight full real-data evaluations in supplied execution logs; the separate standalone crate remains experimental. Dyadelta is a quantizer, not a complete ANN index. No upstream acceptance, peer-reviewed paper, DOI or stable package release is claimed.
+> **Research candidate · December 2026.** The pinned VQ-Bench adapter passed 287 tests (one ignored) in supplied Kaggle logs. GitHub's latest Research integrity and Standalone contracts runs failed; see [Actions](https://github.com/alfareroelfarero/dyadelta/actions). The standalone Rust crate is experimental. No upstream acceptance, peer-reviewed paper, DOI or stable package release is claimed.
 
-## Why Dyadelta?
+## Benchmark results
 
-- **Compact representation.** In unit mode, a code occupies exactly `bd/8 + 1` bytes for dimension `d` and bit depth `b ∈ {2,4}`. A non-unit code stores four additional norm bytes.
-- **Learned geometry.** Four spherical anchors, tangent-space direction levels and a group-specific angle grid form a data-adaptive codec.
-- **Packed scoring.** The evaluated adapter accumulates the dot-product numerator and direction norm from packed indices, without reconstructing the full vector.
-- **Auditable evidence.** Exact source, configuration, aggregate measurements, hashes and protocol limitations are archived alongside the implementation.
+### Candidate evaluation · eight datasets
+
+<p align="center"><img src="docs/assets/recall-candidate.svg" alt="Recall@10 for all eight VIBE datasets, 2-bit and 4-bit; macro averages 66.64% and 85.93%." width="960"></p>
+
+| Dataset | Base vectors | Dim | Recall@10 · 2b | Recall@10 · 4b | Actual bits/dim · 2b / 4b |
+|---|---:|---:|---:|---:|---:|
+| ArXiv | 1,344,643 | 768 | 86.99% | 95.70% | 2.01051 / 4.01051 |
+| CCNews | 495,328 | 768 | 87.64% | 96.06% | 2.01068 / 4.01068 |
+| Landmark | 760,757 | 768 | 87.26% | 96.03% | 2.01059 / 4.01059 |
+| ImageNet | 1,281,167 | 512 | 76.93% | 89.13% | 2.01573 / 4.01573 |
+| Yahoo | 677,305 | 384 | 80.80% | 94.07% | 2.02102 / 4.02103 |
+| COCO | 282,360 | 768 | 39.03% | 76.06% | 2.01087 / 4.01087 |
+| LAION | 1,000,448 | 512 | 52.46% | 80.85% | 2.01575 / 4.01575 |
+| Llama | 256,921 | 128 | 22.04% | 59.56% | 2.31301 / 4.31302 |
+| **Macro-average** | **6,098,929** | — | **66.64%** | **85.93%** | — |
+
+**Protocol:** full VIBE bases, 1,000 evaluation queries per dataset, 100 candidates per query, 25,000 fit rows, 10,000 reconstruction rows, one CPU thread, seed 1. No refinement or debias; Llama uses non-unit mode. The reported rate includes shared model bytes amortized over the base. Recall measures reranking of the supplied candidate set, not global ANN retrieval.
+
+HotpotQA and MS MARCO were skipped by the disk guard; no results are claimed for them.
+
+[Full report](benchmarks/candidate-2026-12-08/README.md) · [Measurements CSV](benchmarks/candidate-2026-12-08/summary.csv) · [Aggregate JSONs](benchmarks/candidate-2026-12-08/results/) · [Configurations](benchmarks/candidate-2026-12-08/configs/) · [Provenance](benchmarks/candidate-2026-12-08/provenance.json)
+
+### Historical comparison · same protocol
+
+A separate run compares the fixed historical Next adapter with EDEN, E-RaBitQ and TurboQuant at the same nominal rate, on the same three datasets and evaluation protocol. The highest baseline recall and fastest baseline median latency are separate extrema; the minimum baseline rate may belong to another method.
+
+<p align="center"><img src="docs/assets/comparison-matched.svg" alt="Historical comparison: recall differences, storage savings and median scoring factors for six matched settings." width="960"></p>
+
+| Dataset | b | Dyadelta R@10 | Best baseline R@10 | Dyadelta bits/dim | Min baseline bits/dim | Dyadelta p50 µs | Fastest baseline p50 µs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Yahoo | 2 | 80.80% | 80.85% | 2.02102 | 2.16690 | 126.44 | 219.63 |
+| Yahoo | 4 | 94.07% | 94.30% | 4.02103 | 4.16690 | 116.14 | 236.49 |
+| ImageNet | 2 | **76.93%** | 67.66% | 2.01573 | 2.12513 | 251.88 | 307.77 |
+| ImageNet | 4 | 89.13% | 89.35% | 4.01573 | 4.12513 | 165.88 | 328.52 |
+| ArXiv | 2 | **86.99%** | 76.93% | 2.01051 | 2.08345 | 242.69 | 462.34 |
+| ArXiv | 4 | **95.70%** | 92.80% | 4.01051 | 4.08345 | 241.90 | 517.96 |
+
+In this single-seed historical experiment:
+
+- **15/18** higher observed Recall@10 values against the best variant of each of the three tested baseline families.
+- **6/6** lower actual serialized bits/dim and lower median candidate-scoring latency than the corresponding best baseline extrema.
+- **+10.06 percentage points** over the best tested baseline on two-bit ArXiv.
+
+Latency covers scoring 100 candidates, not an end-to-end search. ImageNet reconstruction error and some tail latencies are unfavorable. These are descriptive results, not statistically established superiority.
+
+[All 54 historical records](benchmarks/summary.csv) · [Evaluation protocol](docs/EVALUATION.md) · [Performance details](docs/PERFORMANCE.md)
+
+
+
+### Published baseline context · different protocol
+
+The exploratory comparison against Pinecone's August 2026 aggregate places Dyadelta third by mean Recall@10 among 13 nominal 2/4-bit methods over the eight completed datasets (76.29% versus 80.36% for OPQ and 80.32% for OPQ-par). Dyadelta's reported serialized rate is 1.79–7.50% lower than E-RaBitQ at the corresponding nominal rates.
+
+**Not a leaderboard result.** The published baselines used 1,000 candidates per query; Dyadelta used 100. Reconstruction sample count, hardware and potentially dataset revisions also differ. Accuracy rankings are exploratory; latency is not compared across these environments.
+
+[Comparison table](benchmarks/candidate-2026-12-08/comparison-summary.csv) · [All comparisons](benchmarks/candidate-2026-12-08/comparison.csv) · [Storage accounting](benchmarks/candidate-2026-12-08/storage-comparison.csv)
 
 ## Quick start
 
@@ -65,75 +118,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 See the checked-in [example](examples/quickstart.rs) and [API and format notes](docs/STANDALONE.md). This standalone interface is unit-mode only and has not inherited the adapter's measurements. Native standalone validation and CI remain open; the package is not published to crates.io.
 
-## Benchmark results
-
-### 1 · Latest candidate evaluation
-
-<p align="center"><img src="docs/assets/recall-candidate.svg" alt="Recall at 10 for Dyadelta at two and four bits on eight VIBE datasets; exact numbers in the table below." width="100%"></p>
-
-| Dataset | Base vectors | Dim | Recall@10 · 2b | Recall@10 · 4b | Actual bits/dim · 2b / 4b |
-|---|---:|---:|---:|---:|---:|
-| ArXiv | 1,344,643 | 768 | 86.99% | 95.70% | 2.01051 / 4.01051 |
-| CCNews | 495,328 | 768 | 87.64% | 96.06% | 2.01068 / 4.01068 |
-| Landmark | 760,757 | 768 | 87.26% | 96.03% | 2.01059 / 4.01059 |
-| ImageNet | 1,281,167 | 512 | 76.93% | 89.13% | 2.01573 / 4.01573 |
-| Yahoo | 677,305 | 384 | 80.80% | 94.07% | 2.02102 / 4.02103 |
-| COCO | 282,360 | 768 | 39.03% | 76.06% | 2.01087 / 4.01087 |
-| LAION | 1,000,448 | 512 | 52.46% | 80.85% | 2.01575 / 4.01575 |
-| Llama | 256,921 | 128 | 22.04% | 59.56% | 2.31301 / 4.31302 |
-| **Macro-average** | **6,098,929** | — | **66.64%** | **85.93%** | — |
-
-**Protocol:** full VIBE bases, 1,000 evaluation queries per dataset, 100 candidates per query, 25,000 fit rows, 10,000 reconstruction rows, one CPU thread, seed 1. No refinement or debias; Llama uses non-unit mode. The reported rate includes shared model bytes amortized over the base. Recall measures reranking of the supplied candidate set, not global ANN retrieval.
-
-HotpotQA and MS MARCO were skipped by the disk guard; no results are claimed for them.
-
-[Full report](benchmarks/candidate-2026-12-08/README.md) · [Measurements CSV](benchmarks/candidate-2026-12-08/summary.csv) · [Aggregate JSONs](benchmarks/candidate-2026-12-08/results/) · [Configurations](benchmarks/candidate-2026-12-08/configs/) · [Provenance](benchmarks/candidate-2026-12-08/provenance.json)
-
-### 2 · Matched-protocol historical comparison
-
-A separate run compares the fixed historical Next adapter with EDEN, E-RaBitQ and TurboQuant at the same nominal rate, on the same three datasets and evaluation protocol. The highest baseline recall and fastest baseline median latency are separate extrema; the minimum baseline rate may belong to another method.
-
-| Dataset | b | Dyadelta R@10 | Best baseline R@10 | Dyadelta bits/dim | Min baseline bits/dim | Dyadelta p50 µs | Fastest baseline p50 µs |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Yahoo | 2 | 80.80% | 80.85% | 2.02102 | 2.16690 | 126.44 | 219.63 |
-| Yahoo | 4 | 94.07% | 94.30% | 4.02103 | 4.16690 | 116.14 | 236.49 |
-| ImageNet | 2 | **76.93%** | 67.66% | 2.01573 | 2.12513 | 251.88 | 307.77 |
-| ImageNet | 4 | 89.13% | 89.35% | 4.01573 | 4.12513 | 165.88 | 328.52 |
-| ArXiv | 2 | **86.99%** | 76.93% | 2.01051 | 2.08345 | 242.69 | 462.34 |
-| ArXiv | 4 | **95.70%** | 92.80% | 4.01051 | 4.08345 | 241.90 | 517.96 |
-
-In this single-seed historical experiment:
-
-- **15/18** higher observed Recall@10 values against the best variant of each of the three tested baseline families.
-- **6/6** lower actual serialized bits/dim and lower median candidate-scoring latency than the corresponding best baseline extrema.
-- **+10.06 percentage points** over the best tested baseline on two-bit ArXiv.
-
-Latency covers scoring 100 candidates, not an end-to-end search. ImageNet reconstruction error and some tail latencies are unfavorable. These are descriptive results, not statistically established superiority.
-
-[All 54 historical records](benchmarks/summary.csv) · [Evaluation protocol](docs/EVALUATION.md) · [Performance details](docs/PERFORMANCE.md)
-
-### 3 · Wider published benchmark comparison
-
-The exploratory comparison against Pinecone's August 2026 aggregate places Dyadelta third by mean Recall@10 among 13 nominal 2/4-bit methods over the eight completed datasets (76.29% versus 80.36% for OPQ and 80.32% for OPQ-par). Dyadelta's reported serialized rate is 1.79–7.50% lower than E-RaBitQ at the corresponding nominal rates.
-
-**Not a leaderboard result.** The published baselines used 1,000 candidates per query; Dyadelta used 100. Reconstruction sample count, hardware and potentially dataset revisions also differ. Accuracy rankings are exploratory; latency is not compared across these environments.
-
-[Comparison table](benchmarks/candidate-2026-12-08/comparison-summary.csv) · [All comparisons](benchmarks/candidate-2026-12-08/comparison.csv) · [Storage accounting](benchmarks/candidate-2026-12-08/storage-comparison.csv)
-
 ## How it works
 
-```mermaid
-flowchart LR
-    A["Fit: representative vectors"] --> B["Four unit anchors + angle grids"]
-    X["Input vector"] --> C["Select anchor"]
-    B --> C
-    C --> D["Householder tangent coordinates"]
-    D --> E["Quantize direction + angle"]
-    E --> F["Packed code"]
-    Q["Query"] --> G["Prepare anchor projections"]
-    F --> H["Packed inner product"]
-    G --> H
-```
+<p align="center"><img src="docs/assets/codec-overview.svg" alt="Conceptual four-stage codec and code-size example for 768-dimensional unit vectors." width="960"></p>
 
 For a chosen unit anchor $c$, a Householder transform $H$ maps $c$ to the first coordinate direction. Let $w$ be the quantized tangent direction, $\theta$ the stored angle, and $n$ the stored norm (1 for unit mode). The decoded vector is
 
@@ -221,7 +208,7 @@ For the original same-protocol comparison, use [historical reproduction instruct
 - [ ] Run multi-seed paired comparisons, complete native tests and standalone CI.
 - [ ] Clear copyright, dependency and private-history publication gates; prepare the preprint and upstream contribution.
 
-The current candidate bundle does not contain the original raw captures. COCO, Llama and LAION reveal important limitations relative to product-quantization methods; the Llama low-temperature exp-SOS metric is null in the original reports. The full pinned adapter suite passed in supplied Kaggle logs; fresh GitHub CI and the standalone build remain unverified. There is no claim of production readiness, hardware-wide speedup, or universal algorithmic leadership.
+The current candidate bundle does not contain the original raw captures. COCO, Llama and LAION reveal important limitations relative to product-quantization methods; the Llama low-temperature exp-SOS metric is null in the original reports. The full pinned adapter suite passed in supplied Kaggle logs; the latest GitHub CI runs failed and standalone validation remains open. There is no claim of production readiness, hardware-wide speedup, or universal algorithmic leadership.
 
 [Release gates](docs/RELEASE_GATES.md) · [Statistics](docs/STATISTICS.md) · [Security](SECURITY.md) · [Rights and third-party code](docs/THIRD_PARTY.md) · [Changelog](CHANGELOG.md)
 
@@ -243,3 +230,4 @@ If you use Dyadelta, cite the software and the exact Git revision. A preprint an
 [CITATION.cff](CITATION.cff) · [Contributing](CONTRIBUTING.md) · [License](LICENSE) · [NOTICE](NOTICE)
 
 Dyadelta carries the Apache-2.0 license text and original attribution; public redistribution clearance is a release gate. The VQ-Bench MIT license is preserved in [LICENSES](LICENSES/VQ-Bench-MIT.txt). Thanks to the VQ-Bench and VIBE maintainers for the evaluation infrastructure; their inclusion here does not imply endorsement.
+
