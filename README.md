@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dyadelta-hero.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/dyadelta-hero-light.svg">
-    <img src="docs/assets/dyadelta-hero-light.svg" alt="Dyadelta — relational tangent-space vector quantization" width="1080">
+    <img src="docs/assets/dyadelta-hero-light.svg" alt="Dyadelta — relational tangent-space vector quantization, bronze and graphite material study" width="1080">
   </picture>
 </p>
 
@@ -14,7 +14,7 @@
   <a href="benchmarks/candidate-2026-12-08/">16 archived runs</a>
 </p>
 <p align="center">
-  <a href="#benchmark-results">Results</a> · <a href="#quick-start">Quick start</a> · <a href="#how-it-works">Method</a> · <a href="#reproduce-the-benchmark">Reproduce</a> · <a href="#citation">Cite</a>
+  <a href="#benchmark-results">Results</a> · <a href="#quick-start">Quick start</a> · <a href="#how-it-works">Method</a> · <a href="#reproduce-the-benchmark">Reproduce</a> · <a href="#citation">Cite</a> · <a href="https://alfarero-point-atlas.karinafet1995.chatgpt.site/projects/dyadelta/">Research exhibit</a>
 </p>
 
 Dyadelta is an anchor-based lossy vector quantizer for embedding storage and similarity estimation. It encodes vectors in a learned tangent space and scores packed codes directly, without reconstructing the full vector. It is a quantizer, not a complete ANN index.
