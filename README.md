@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dyadelta-hero.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/dyadelta-hero-light.svg">
-  <img src="docs/assets/dyadelta-hero-light.svg" alt="Dyadelta — relational tangent-space vector quantization. Rust research codec, 2 and 4 nominal bits." width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dyadelta-banner-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/dyadelta-banner-light.webp">
+  <img src="docs/assets/dyadelta-banner-light.webp" alt="Dyadelta — relational tangent-space vector quantization. Rust research codec, 2 and 4 nominal bits." width="880">
 </picture>
 
 # Dyadelta
