@@ -1,14 +1,13 @@
-# Dyadelta visual system
+# Dyadelta visual identity — scientific edition
 
-Design revision, 2026-12-09. The README is evidence-first, with original local SVG figures, a common dark graphite canvas, teal for positive results and the 4-bit series, periwinkle for the 2-bit series, and amber for negative recall deltas or conceptual anchor labels. Figures use a 960-unit grid, a consistent type scale, direct data labels, and accessible text alternatives. The dark canvas is intentional in both GitHub themes.
+Original geometric wordmark composition, depth-projected Fibonacci sphere, scientific dot plots and illustrated codec stages. The sphere is conceptual, not sampled data. A common 1080-unit canvas and paired light/dark palettes support GitHub themes through picture sources. No copied competitor artwork, external fonts or scripts.
 
-## Sources and interpretation
+## Figure provenance
 
-- `dyadelta-hero.svg`: conceptual geometry; no measured values.
-- `recall-candidate.svg`: `benchmarks/candidate-2026-12-08/summary.csv`; all eight datasets, one seed, 100 candidates/query, unweighted macro averages.
-- `comparison-matched.svg`: `benchmarks/summary.csv`; fixed RIQ Tangent Next (debias=false, sweeps=0), same nominal rates and dataset; baseline families EDEN, E-RaBitQ and TurboQuant. Recall delta = Dyadelta minus maximum baseline recall in percentage points; storage saving = 100 × (1 − Dyadelta rate / minimum baseline rate); median speed factor = minimum baseline p50 / Dyadelta p50. Each metric selects its own baseline extremum. Negative recall differences remain visible.
-- `codec-overview.svg`: method and per-vector unit-code bytes for d=768; excludes shared model and index overhead. Non-unit mode adds 4 bytes.
+- Hero: conceptual anchor, vector, angle and tangent; nominal precision.
+- Figure 1: candidate summary CSV, all 16 rows, common 0–100% recall axis and macro averages.
+- Figure 2: historical summary CSV, fixed Next adapter (debias=false, sweeps=0), best recall variant of each baseline family, common 50–100% axis; explicitly disclosed nonzero lower bound.
+- Figure 3: historical summary CSV, independently selected minimum rate and minimum median scoring latency across the three baseline families. Storage reduction = 100 × (1 − Dyadelta rate / baseline minimum). Scoring factor = baseline minimum p50 / Dyadelta p50. Axes start at 0% and 1× respectively.
+- Figure 4: conceptual method stages and exact payloads for d=768; shared model and index excluded. Non-unit adds four bytes.
 
-All figures have accompanying textual numbers or explanations in README. The source CSVs and experiment protocols are unchanged. The SVGs are static and locally hosted; they have no scripts or external font dependencies. Recompute chart values from the archived CSVs when updating experiments; do not silently mix candidate-only and historical latency or publish mismatched-protocol rankings as controlled comparisons.
-
-References for documentation structure: [RaBitQ-Library](https://github.com/VectorDB-NTU/RaBitQ-Library), [Extended-RaBitQ](https://github.com/VectorDB-NTU/Extended-RaBitQ), [Firmamento TurboQuant](https://github.com/Firmamento-Technologies/TurboQuant), and the [previous competitive review](README_COMPETITIVE_REVIEW.md). No competitor artwork is reused. GitHub rendering and mobile readability require a browser check; this revision does not alter source, benchmarks, license or CI configuration.
+All tables and experiment protocols remain unchanged. The SVGs were constructed and checked for expected source values and links; browser rendering and mobile behavior require separate visual acceptance. No source, license, CI configuration or measurement is modified.

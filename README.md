@@ -1,8 +1,11 @@
 <p align="center">
-  <img src="docs/assets/dyadelta-hero.svg" alt="Dyadelta — relational tangent-space vector quantization" width="960">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dyadelta-hero.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/dyadelta-hero-light.svg">
+    <img src="docs/assets/dyadelta-hero-light.svg" alt="Dyadelta — relational tangent-space vector quantization" width="1080">
+  </picture>
 </p>
 
-<h1 align="center">Dyadelta</h1>
 <p align="center"><strong>Low-bit vector compression with learned anchors and direct packed similarity scoring.</strong></p>
 <p align="center">
   <a href="docs/RELEASE_DRAFT.md">Research candidate</a> ·
@@ -27,7 +30,13 @@ Dyadelta is an anchor-based lossy vector quantizer for embedding storage and sim
 
 ### Candidate evaluation · eight datasets
 
-<p align="center"><img src="docs/assets/recall-candidate.svg" alt="Recall@10 for all eight VIBE datasets, 2-bit and 4-bit; macro averages 66.64% and 85.93%." width="960"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/recall-candidate.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/recall-candidate-light.svg">
+    <img src="docs/assets/recall-candidate-light.svg" alt="Recall at 10 across eight VIBE datasets, 2-bit and 4-bit." width="1080">
+  </picture>
+</p>
 
 | Dataset | Base vectors | Dim | Recall@10 · 2b | Recall@10 · 4b | Actual bits/dim · 2b / 4b |
 |---|---:|---:|---:|---:|---:|
@@ -51,7 +60,21 @@ HotpotQA and MS MARCO were skipped by the disk guard; no results are claimed for
 
 A separate run compares the fixed historical Next adapter with EDEN, E-RaBitQ and TurboQuant at the same nominal rate, on the same three datasets and evaluation protocol. The highest baseline recall and fastest baseline median latency are separate extrema; the minimum baseline rate may belong to another method.
 
-<p align="center"><img src="docs/assets/comparison-matched.svg" alt="Historical comparison: recall differences, storage savings and median scoring factors for six matched settings." width="960"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/comparison-matched.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/comparison-matched-light.svg">
+    <img src="docs/assets/comparison-matched-light.svg" alt="Recall of Dyadelta and three baseline families on six matched settings." width="1080">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/tradeoffs-matched.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/tradeoffs-matched-light.svg">
+    <img src="docs/assets/tradeoffs-matched-light.svg" alt="Matched storage reduction and median scoring factor versus strongest baseline extrema." width="1080">
+  </picture>
+</p>
 
 | Dataset | b | Dyadelta R@10 | Best baseline R@10 | Dyadelta bits/dim | Min baseline bits/dim | Dyadelta p50 µs | Fastest baseline p50 µs |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -71,8 +94,6 @@ In this single-seed historical experiment:
 Latency covers scoring 100 candidates, not an end-to-end search. ImageNet reconstruction error and some tail latencies are unfavorable. These are descriptive results, not statistically established superiority.
 
 [All 54 historical records](benchmarks/summary.csv) · [Evaluation protocol](docs/EVALUATION.md) · [Performance details](docs/PERFORMANCE.md)
-
-
 
 ### Published baseline context · different protocol
 
@@ -120,7 +141,13 @@ See the checked-in [example](examples/quickstart.rs) and [API and format notes](
 
 ## How it works
 
-<p align="center"><img src="docs/assets/codec-overview.svg" alt="Conceptual four-stage codec and code-size example for 768-dimensional unit vectors." width="960"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/codec-overview.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/codec-overview-light.svg">
+    <img src="docs/assets/codec-overview-light.svg" alt="Conceptual codec stages and exact per-vector storage." width="1080">
+  </picture>
+</p>
 
 For a chosen unit anchor $c$, a Householder transform $H$ maps $c$ to the first coordinate direction. Let $w$ be the quantized tangent direction, $\theta$ the stored angle, and $n$ the stored norm (1 for unit mode). The decoded vector is
 
