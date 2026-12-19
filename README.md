@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/alfareroelfarero/dyadelta/actions/workflows/ci.yml"><img src="https://github.com/alfareroelfarero/dyadelta/actions/workflows/ci.yml/badge.svg?branch=main" alt="Research integrity"></a>
   <a href="https://github.com/alfareroelfarero/dyadelta/actions/workflows/standalone.yml"><img src="https://github.com/alfareroelfarero/dyadelta/actions/workflows/standalone.yml/badge.svg?branch=main" alt="Standalone contracts"></a>
-  <a href="LICENSE">Apache-2.0</a> · <a href="Cargo.toml">Rust 1.85+</a> · <a href="#research-status">Research candidate</a>
+  <a href="LICENSE">PolyForm Noncommercial 1.0.0</a> · <a href="Cargo.toml">Rust 1.85+</a> · <a href="#research-status">Research candidate</a>
 </p>
 
 <p align="center">
@@ -166,6 +166,10 @@ Research candidate `0.1.0-rc.3` is not a stable package. No upstream acceptance,
 
 Igor Labadin. *Dyadelta: Relational Tangent-Space Vector Quantization* (2026). Research software, version 0.1.0-rc.3. Cite the exact Git revision used.
 
-[CITATION.cff](CITATION.cff) · [BibTeX](docs/BENCHMARK_DETAILS.md#citation) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE) · [Third-party rights](docs/THIRD_PARTY.md)
+[CITATION.cff](CITATION.cff) · [BibTeX](docs/BENCHMARK_DETAILS.md#citation) · [PolyForm Noncommercial 1.0.0](LICENSE) · [NOTICE](NOTICE) · [Third-party rights](docs/THIRD_PARTY.md)
 
 Public redistribution clearance remains a release gate. The VQ-Bench MIT license is preserved in [LICENSES](LICENSES/VQ-Bench-MIT.txt). Thanks to the VQ-Bench and VIBE maintainers; their inclusion does not imply endorsement.
+
+## Licensing and commercial use
+
+Dyadelta-owned code is source-available under [PolyForm Noncommercial 1.0.0](LICENSE). Commercial uses outside the permissions of that license require a separate agreement with the rights holder. See [commercial licensing](COMMERCIAL.md). Previously granted Apache-2.0 rights remain unaffected; third-party licenses and notices remain in force.
